@@ -73,14 +73,27 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           headlessmc --version
 
-      # 服务端模式：先把 mod 装进 GAMEDIR，再用 HeadlessMC 起专用服务端。
-      # -eula 自动同意 EULA；-j 是 JVM 参数（不是 --jvm）。
+      # 服务端模式：必须 server add 先装，再 server launch。
+      # 直接 launch server 会报 "Failed to find fabric-server-launch.jar"
+      # ——它只负责启动，不负责安装（这是实测踩到的坑）。
       - name: Export via dedicated server
         if: ${{ github.event.inputs.mode == 'server' }}
         run: |
-          headlessmc launch -eula \
-            -j "-Dmcreexport.out=$GAMEDIR/registry-export/registries.json" \
-            server fabric "${{ github.event.inputs.mc_version }}" || true
+          set -x
+          VER="${{ github.event.inputs.mc_version }}"
+          # 装到固定的 server 目录，之后把 mod 塞进它的 mods/
+          headlessmc server add "fabric" "$VER"
+          SRV="$HOME/.local/share/headlessmc/server/server-fabric-$VER"
+          # 不接 EULA 服务端会直接退出，什么都导不出来
+          headlessmc server eula accept "server-fabric-$VER" || echo "eula.txt" > "$SRV/eula.txt" || true
+          mkdir -p "$SRV/mods"
+          cp build/libs/*.jar "$SRV/mods/" 2>/dev/null || true
+          rm -f "$SRV"/mods/*-sources.jar
+          ls -la "$SRV/mods/" || true
+          # --jvm 是 server launch 的子命令参数（顶层 launch 才是 -j）
+          headlessmc server launch "server-fabric-$VER" \
+            --jvm "-Dmcreexport.out=$GAMEDIR/registry-export/registries.json" \
+            || true
 
       # 客户端模式：--headless 让 LWJGL 不渲染，--offline 用离线账户。
       - name: Export via headless client
