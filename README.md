@@ -39,20 +39,36 @@ Actions → `export-registry` → Run workflow
 
 | 输入 | 说明 |
 |---|---|
-| `pack_path` | 仓库内的 `.mrpack` 或整合包目录，留空则只导原版 |
+| `pack_path` | 仓库内的 `.mrpack`（≤100MB，受 Git 限制）或整合包目录，留空则只导原版 |
 | `mc_version` | 默认 `26.1.2` |
-| `mode` | `client`（headless 客户端）/ `server`（专用服务端，更快更稳） |
+| `mode` | `server`（推荐，专用服务端，bot 连的就是服务端）/ `client`（headless 客户端） |
+| `out_name` | 输出文件名（不含 `.json`），默认 `registries`。导多个整合包时用来区分 |
+| `min_mod_blocks` | 期望最少模组方块数。>0 时不足就让 CI 红，防止「mod 没加载却报成功」 |
 
-跑完会把结果提交到 `data/registries.json`。
+跑完会把结果提交到 `data/<out_name>.json`。
 
-### 2. 用 API 触发
+### 大整合包怎么处理
+
+`.mrpack` 超过 100 MB 就不能直接提交（GitHub 单文件限制）。做法是拆开：
+
+```
+packs/我的整合包/
+├── modrinth.index.json      # 只留索引，CI 按 sha512 下载
+├── overrides/mods/*.jar     # Modrinth 上没有的内嵌 jar，随仓库提交
+└── README.md
+```
+
+`scripts/prepare_pack.py` 两种都认：`.mrpack` 文件、或者上面这种目录。
+参考 `packs/DeepNeek11123/`（190 个 mod，原包 231 MB，只提交 82 MB 内嵌 part）。
+
+## 用 API 触发
 
 ```bash
 curl -X POST \
   -H "Authorization: token $GITHUB_TOKEN" \
   -H "Accept: application/vnd.github+json" \
   https://api.github.com/repos/SumizomeYuika/MCRegistry/actions/workflows/export-registry.yml/dispatches \
-  -d '{"ref":"main","inputs":{"pack_path":"packs/my-pack.mrpack","mc_version":"26.1.2","mode":"client"}}'
+  -d '{"ref":"main","inputs":{"pack_path":"packs/DeepNeek11123","mc_version":"26.1.2","mode":"server","out_name":"DeepNeek11123","min_mod_blocks":"50"}}'
 ```
 
 ## 导出格式
@@ -103,11 +119,19 @@ curl -X POST \
 没有产物、产物为空、产物不完整，一律 `exit 1`——把"没跑起来"当成"没问题"是这类
 CI 流程最容易犯的错。
 
+**入口点不能直接导，要等注册表稳定。** 这是最隐蔽的坑：所有模组的 `onInitialize`
+在同一个线程里按顺序同步执行。如果本模组排在前面，直接导就会漏掉后面模组注册的
+方块——不报错，只产出一张少几百个方块、所有 id 都错位的表。
+现在 `Exporter.exportWhenStable()` 在后台线程反复数 `BLOCK_STATE_REGISTRY`
+的条目数，连续 12 次（×500ms）不再变化才导。
+
+**headless 客户端启动时 Java 版本必须是 25。** 26.1.2 的 `version.json` 里
+`java_version=25`，装 21 会在启动阶段直接崩。
+
 ## 已知限制
 
-- **reference 模式的整合包不会自动下载 mod。** 只处理 `overrides/` 里已有 jar 的情况；
-  缺哪些会打 `[warn]` 列出来，不会静默少装。
-- **单个 mrpack 只能导一份表。** 要导多个整合包就多跑几次，`data/registries.json` 会被覆盖。
-  如果以后要并存，得按整合包名分目录。
-- 客户端模式要下完整的资源文件，比服务端慢不少。只要不涉及纯客户端注册表（比如
-  `minecraft:particle_type` 之外的东西），优先用 `server`。
+- **单个整合包导一次一份表。** `data/<out_name>.json` 用 `out_name` 区分，
+  所以多个整合包可以并存，但 bot 侧要指定读哪一份。
+- 客户端模式要下完整资源文件，比服务端慢不少。只要不涉及纯客户端注册表，优先 `server`。
+- `packs/*/overrides/` 里只提交了 `mods/`，`config/` 等没提交（不影响注册表，
+  但省了上千个文件的 diff 噪音）。

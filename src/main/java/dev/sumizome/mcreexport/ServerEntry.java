@@ -9,21 +9,20 @@ package dev.sumizome.mcreexport;
  *
  * 用 net.fabricmc.api.ModInitializer，这是 Loader 自带的入口点接口，
  * 不需要 fabric-api。
+ *
+ * 关键：不能在这里直接导。
+ * 所有模组的 onInitialize 在同一个线程里按顺序同步执行，本模组排在前面的
+ * 话，后面模组注册的方块全都还没进 BLOCK_STATE_REGISTRY。直接导不会报错，
+ * 只会产出一张少了几百个方块、所有 id 都错位的表——最危险的那种 bug。
+ * 所以交给后台线程等注册表稳定再导。
  */
 public class ServerEntry implements net.fabricmc.api.ModInitializer {
 	@Override
 	public void onInitialize() {
-		// onInitialize 在 Bootstrap 之后、服务端开始处理逻辑之前调用，
-		// 此时 BuiltInRegistries 已填满，可以直接导。
-		try {
-			Exporter.export();
-		} catch (Throwable t) {
-			// 导出失败必须让进程非 0 退出，否则 CI 会把空结果当成成功提交。
-			t.printStackTrace();
-			Runtime.getRuntime().halt(2);
-		}
-
-		// 没有别的活要干，导出完直接退出，别让服务端卡在那里等 stdin。
-		Runtime.getRuntime().halt(0);
+		// Bootstrap.bootStrap() 在 entrance 之前已经跑完（见 Main.main），
+		// 但不代表所有模组都注册完了。等稳定。
+		// 不 halt 在这里：进程继续往下走，服务端正常启动；
+		// 后台线程导完才 halt。
+		Exporter.exportWhenStable(12, 500);
 	}
 }

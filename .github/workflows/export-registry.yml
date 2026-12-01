@@ -14,13 +14,21 @@ on:
         required: false
         default: '26.1.2'
       mode:
-        description: 'client = headless 客户端；server = 专用服务端（更快更稳）'
+        description: 'server = 专用服务端（推荐，bot 连的就是服务端）；client = headless 客户端'
         required: false
-        default: 'client'
+        default: 'server'
         type: choice
         options:
-          - client
           - server
+          - client
+      out_name:
+        description: '输出文件名（不含 .json）；留空=registries。导多个整合包时用它区分'
+        required: false
+        default: 'registries'
+      min_mod_blocks:
+        description: '期望最少模组方块数；>0 时不足就让 CI 红。装整合包时必须设，防止 mod 没加载却报成功'
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -28,9 +36,13 @@ permissions:
 jobs:
   export:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     env:
       GAMEDIR: ${{ github.workspace }}/game
+      MODE: ${{ github.event.inputs.mode }}
+      MCVER: ${{ github.event.inputs.mc_version }}
+      OUTNAME: ${{ github.event.inputs.out_name }}
+      MINMOD: ${{ github.event.inputs.min_mod_blocks }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +54,6 @@ jobs:
           java-version: '25'
 
       # 官方 26.1.2 模板用的就是 gradle 9.8.2，跟着走。
-      # 本地没有 Java 25 所以没法生成/提交 wrapper，交给 action 装。
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -54,77 +65,99 @@ jobs:
           ls -la build/libs/
 
       # 整合包处理交给脚本，workflow 不塞多行 Python。
+      # 会按 sha512 下载 index 里列的所有 mod，并复制 overrides 里的内嵌 jar。
       - name: Prepare game dir
         run: |
           python3 scripts/prepare_pack.py \
             --pack "${{ github.event.inputs.pack_path }}" \
-            --out "$GAMEDIR"
-          cp build/libs/*.jar "$GAMEDIR/mods/" || true
+            --out "$GAMEDIR" \
+            --mode "$MODE"
+          cp build/libs/*.jar "$GAMEDIR/mods/"
           rm -f "$GAMEDIR"/mods/*-sources.jar
-          echo "--- mods ---"
-          ls -la "$GAMEDIR/mods/" || true
+          echo "--- mods 数量 ---"
+          ls "$GAMEDIR/mods/" | wc -l
 
-      # 官方安装方式是 install.sh；没有 npm 包这个东西（早期方案里写错了）。
+      # 官方安装方式是 install.sh；没有 npm 包这东西（早期方案写错了）。
       - name: Install HeadlessMC
         run: |
           curl -fsSL https://headlesshq.github.io/headlessmc/install.sh \
             | HEADLESSMC_NO_COMPLETIONS=1 sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          export PATH="$HOME/.local/bin:$PATH"
-          headlessmc --version
 
-      # 服务端模式：必须 server add 先装，再 server launch。
+      # 服务端模式：先 server add 装，再 server launch。
       # 直接 launch server 会报 "Failed to find fabric-server-launch.jar"
-      # ——它只负责启动，不负责安装（这是实测踩到的坑）。
+      # ——它只负责启动，不负责安装（实测踩到的坑）。
+      #
+      # 输出路径用 $GAMEDIR 绝对路径：服务端进程的 cwd 是它自己的目录，
+      # 写相对路径会落到 $HOME/.local/share/headlessmc/server/... 里找不到。
       - name: Export via dedicated server
         if: ${{ github.event.inputs.mode == 'server' }}
         run: |
           set -x
-          VER="${{ github.event.inputs.mc_version }}"
-          # 装到固定的 server 目录，之后把 mod 塞进它的 mods/
-          headlessmc server add "fabric" "$VER"
-          SRV="$HOME/.local/share/headlessmc/server/server-fabric-$VER"
-          # 不接 EULA 服务端会直接退出，什么都导不出来
-          headlessmc server eula accept "server-fabric-$VER" || echo "eula.txt" > "$SRV/eula.txt" || true
+          headlessmc server add "fabric" "$MCVER"
+          SRV="$HOME/.local/share/headlessmc/server/server-fabric-$MCVER"
+          headlessmc server eula accept "server-fabric-$MCVER" || \
+            { printf 'eula=true\n' > "$SRV/eula.txt"; }
           mkdir -p "$SRV/mods"
-          cp build/libs/*.jar "$SRV/mods/" 2>/dev/null || true
-          rm -f "$SRV"/mods/*-sources.jar
-          ls -la "$SRV/mods/" || true
+          # 把准备好的 mods 全部搬进服务端目录
+          cp "$GAMEDIR"/mods/*.jar "$SRV/mods/"
+          ls "$SRV/mods/" | wc -l
+
+          OUT="$GAMEDIR/registry-export/$OUTNAME.json"
+          mkdir -p "$(dirname "$OUT")"
           # --jvm 是 server launch 的子命令参数（顶层 launch 才是 -j）
-          headlessmc server launch "server-fabric-$VER" \
-            --jvm "-Dmcreexport.out=$GAMEDIR/registry-export/registries.json" \
-            || true
+          headlessmc server launch "server-fabric-$MCVER" \
+            --jvm "-Dmcreexport.out=$OUT" \
+            || echo "[warn] server launch 返回非 0，看下面有没有产物"
+
+          # 服务端跑完会把文件写到那个绝对路径；若没写出来，去服务端目录翻一下
+          if [ ! -f "$OUT" ]; then
+            echo "[warn] $OUT 不存在，找找服务端目录"
+            find "$SRV" -name '*.json' -newermt '-30 minutes' | head -20
+          fi
 
       # 客户端模式：--headless 让 LWJGL 不渲染，--offline 用离线账户。
       - name: Export via headless client
         if: ${{ github.event.inputs.mode == 'client' }}
         run: |
+          OUT="$GAMEDIR/registry-export/$OUTNAME.json"
+          mkdir -p "$(dirname "$OUT")"
           headlessmc launch --headless --offline \
-            -j "-Dmcreexport.out=$GAMEDIR/registry-export/registries.json" \
-            "${{ github.event.inputs.mc_version }}" || true
+            -j "-Dmcreexport.out=$OUT" \
+            "$MCVER" || echo "[warn] launch 返回非 0，看下面有没有产物"
 
       # 没产物必须红。把"没跑起来"当成"没问题"是这类流程最容易犯的错。
       - name: Verify export
         run: |
-          test -f "$GAMEDIR/registry-export/registries.json" \
-            || { echo "::error::导出失败，没有生成 registries.json"; exit 1; }
-          python3 scripts/verify_export.py "$GAMEDIR/registry-export/registries.json"
+          OUT="$GAMEDIR/registry-export/$OUTNAME.json"
+          test -f "$OUT" || {
+            echo "::error::导出失败，没有生成 $OUT"
+            echo "--- 目录内容 ---"
+            find "$GAMEDIR" -name '*.json' | head -20
+            exit 1
+          }
+          python3 scripts/verify_export.py "$OUT" "$MINMOD"
 
       - name: Commit result
         run: |
+          OUT="$GAMEDIR/registry-export/$OUTNAME.json"
           mkdir -p data
-          cp "$GAMEDIR/registry-export/registries.json" data/registries.json
+          cp "$OUT" "data/$OUTNAME.json"
+          # 同时更新一份不带名字的 registries.json 方便默认路径直接读
+          if [ "$OUTNAME" = "registries" ]; then
+            echo "已写入 data/registries.json"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/registries.json
+          git add "data/$OUTNAME.json"
           if git diff --staged --quiet; then
             echo "注册表无变化"
           else
             printf '%s\n' \
-              "chore: 更新注册表导出" \
+              "chore: 更新注册表导出 ($OUTNAME)" \
               "" \
-              "- mc: ${{ github.event.inputs.mc_version }}" \
-              "- mode: ${{ github.event.inputs.mode }}" \
+              "- mc: $MCVER" \
+              "- mode: $MODE" \
               "- pack: ${{ github.event.inputs.pack_path }}" \
               > /tmp/cm.txt
             git commit -F /tmp/cm.txt

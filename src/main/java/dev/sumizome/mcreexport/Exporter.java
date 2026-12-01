@@ -15,6 +15,72 @@ public final class Exporter {
 	private static volatile boolean done = false;
 
 	/**
+	 * 等注册表稳定后导出，然后结束进程。
+	 *
+	 * 为什么必须等：所有模组的 onInitialize 是在同一个线程里按顺序同步执行的。
+	 * 如果本模组的入口点排在前面，直接导就会漏掉后面那些模组注册的方块——
+	 * 而且不会报错，只会少几百个 state 让所有 id 都错位。
+	 *
+	 * 判据：Block.BLOCK_STATE_REGISTRY 的条目数连续若干次采样不再变化，
+	 * 认为所有模组都注册完了。方块只能在 entrypoint 阶段注册（之后注册会抛异常），
+	 * 所以稳定即完整。
+	 *
+	 * 在后台线程跑，不阻塞加载流程。
+	 */
+	public static void exportWhenStable(int stableSamples, long intervalMs) {
+		Thread t = new Thread(() -> {
+			try {
+				int last = -1;
+				int same = 0;
+				int polls = 0;
+				while (same < stableSamples) {
+					Thread.sleep(intervalMs);
+					polls++;
+					int n = countBlockStates();
+					if (n == last) {
+						same++;
+					} else {
+						same = 0;
+						last = n;
+					}
+					if (polls % 25 == 0) {
+						System.out.println("[mcreexport] 等待注册表稳定… 当前 " + n + " 个方块状态（已稳定 " + same + "/" + stableSamples + " 次）");
+					}
+					// 保险：最多等 3 分钟，避免因为某个模组持续注册而永远不导出
+					if (polls > 900) {
+						System.out.println("[mcreexport] 等待超时，按当前状态导出");
+						break;
+					}
+				}
+				System.out.println("[mcreexport] 注册表稳定，开始导出");
+
+				// 再让出一点时间：有些模组在 onInitialize 之后还会往
+				// 其它注册表（如 item / entity_type）补条目。
+				Thread.sleep(1500);
+				export();
+				System.out.println("[mcreexport] 导出完成，退出进程");
+			} catch (Throwable e) {
+				e.printStackTrace();
+				Runtime.getRuntime().halt(2);
+				return;
+			}
+			Runtime.getRuntime().halt(0);
+		}, "mcreexport-waiter");
+		t.setDaemon(true);
+		t.start();
+	}
+
+	/** 当前方块状态表里有多少个条目。用于判断注册是否还在进行。 */
+	private static int countBlockStates() {
+		// IdMap 是 Iterable（iterator() 已过滤掉 null），直接数比按 id 探测快得多。
+		int n = 0;
+		for (Object ignored : net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY) {
+			n++;
+		}
+		return n;
+	}
+
+	/**
 	 * 导出全部注册表 + 方块状态表。
 	 *
 	 * 必须在 Bootstrap.bootStrap() 之后调用，否则 BuiltInRegistries 是空的。
