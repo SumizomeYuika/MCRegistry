@@ -77,6 +77,15 @@ jobs:
           echo "--- mods 数量 ---"
           ls "$GAMEDIR/mods/" | wc -l
 
+      # 启动前先自查依赖。Fabric 崩起来只说"缺 X"，不说是谁缺的，
+      # 在 CI 里反复猜很费时间，不如提前扫一遍 jar 里的 fabric.mod.json。
+      # 这一步只 warn 不红：整合包本身可能是给客户端配的，
+      # 真正的判据是最后 verify_export 有没有模组方块。
+      - name: Check mod dependencies
+        continue-on-error: true
+        run: |
+          python3 scripts/check_deps.py "$GAMEDIR/mods" --mode "$MODE" --mc "$MCVER" || true
+
       # 官方安装方式是 install.sh；没有 npm 包这东西（早期方案写错了）。
       - name: Install HeadlessMC
         run: |

@@ -106,22 +106,10 @@ def from_pack_root(root, out, mode):
 
     already = 0
     ok = 0
-    skipped = []
     failed = []
 
     for x in files:
         rel = x.get('path') or ''
-        env = x.get('env') or {}
-        # server 模式跳过纯客户端 mod
-        if mode == 'server' and env.get('client') == 'required' \
-                and env.get('server') == 'unsupported':
-            skipped.append(rel)
-            # overrides 里如果带了同一个 jar，也要删掉，否则照样被加载
-            p = os.path.join(out, rel)
-            if os.path.isfile(p):
-                os.remove(p)
-            continue
-
         dest = os.path.join(out, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
 
@@ -143,12 +131,17 @@ def from_pack_root(root, out, mode):
         else:
             failed.append((rel, msg))
 
-    print('[info] index 条目 %d：下载 %d，overrides 已含 %d，跳过(纯客户端) %d，失败 %d'
-          % (len(files), ok, already, len(skipped), len(failed)))
-    if skipped:
-        print('[info] 跳过的纯客户端 mod：')
-        for s in skipped:
-            print('    ' + s)
+    print('[info] index 条目 %d：下载 %d，overrides 已含 %d，失败 %d'
+          % (len(files), ok, already, len(failed)))
+
+    # 注意：这里不做任何「跳过纯客户端 mod」的过滤。
+    # 实测过两种错法：
+    #   1. 直接删掉 server=unsupported 的 jar -> connectedglass 硬依赖 fusion
+    #      （一个渲染库，标为 server=unsupported），删了 fusion 服务端加载直接崩。
+    #   2. 改成 .disabled 后缀 -> Fabric 压根不读非 .jar，等于还是没装，一样崩。
+    # 正确做法是全装：Fabric 自己会按各 mod 的 environment 字段禁用客户端模块，
+    # 日志里表现为 "SERVER environment disabled: [...]"，且不影响依赖解析。
+    # mode 只决定 headlessmc 用服务端还是客户端启动，不影响装哪些 mod。
 
     if failed:
         print('::error::%d 个 mod 没弄到，导出的表会缺方块：' % len(failed))
