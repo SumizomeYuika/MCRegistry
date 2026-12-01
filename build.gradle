@@ -1,0 +1,51 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.version
+group = project.group
+
+repositories {
+	// Loom 已经注入 Minecraft / loader 的仓库，这里不需要额外配置。
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	// 26.1 起 Fabric 不再走 intermediary 重映射，官方示例的 26.1.2 分支
+	// 已经不写 mappings 行、也不用 modImplementation，直接 implementation。
+	// 照抄旧模板（loom.officialMojangMappings + modImplementation）会编译不过。
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	// 刻意不依赖 fabric-api：只要 Loader 的入口点，
+	// 少一个依赖就少一个版本对不上的失败点。
+}
+
+loom {
+	// 26.1 的官方模板默认 splitEnvironmentSourceSets()，但导出模组只用客户端入口点
+	// （client 入口点不需要源集拆分），这里保持单源集，减少一层出错可能。
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}

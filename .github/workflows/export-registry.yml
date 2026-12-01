@@ -1,0 +1,130 @@
+name: export-registry
+
+# 只手动触发。这个流程要跑一个真 Minecraft 进程，贵且慢，
+# 不适合挂 push。
+on:
+  workflow_dispatch:
+    inputs:
+      pack_path:
+        description: '仓库内的 .mrpack 或整合包目录（留空=只导原版）'
+        required: false
+        default: ''
+      mc_version:
+        description: 'Minecraft 版本'
+        required: false
+        default: '26.1.2'
+      mode:
+        description: 'client = headless 客户端；server = 专用服务端（更快更稳）'
+        required: false
+        default: 'client'
+        type: choice
+        options:
+          - client
+          - server
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GAMEDIR: ${{ github.workspace }}/game
+    steps:
+      - uses: actions/checkout@v4
+
+      # 26.1.2 的 version.json 里 java_version=25，装错版本必崩。
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      # 官方 26.1.2 模板用的就是 gradle 9.8.2，跟着走。
+      # 本地没有 Java 25 所以没法生成/提交 wrapper，交给 action 装。
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+
+      - name: Build exporter mod
+        run: |
+          gradle build --no-daemon --stacktrace
+          ls -la build/libs/
+
+      # 整合包处理交给脚本，workflow 不塞多行 Python。
+      - name: Prepare game dir
+        run: |
+          python3 scripts/prepare_pack.py \
+            --pack "${{ github.event.inputs.pack_path }}" \
+            --out "$GAMEDIR"
+          cp build/libs/*.jar "$GAMEDIR/mods/" || true
+          rm -f "$GAMEDIR"/mods/*-sources.jar
+          echo "--- mods ---"
+          ls -la "$GAMEDIR/mods/" || true
+
+      # 官方安装方式是 install.sh；没有 npm 包这个东西（早期方案里写错了）。
+      - name: Install HeadlessMC
+        run: |
+          curl -fsSL https://headlesshq.github.io/headlessmc/install.sh \
+            | HEADLESSMC_NO_COMPLETIONS=1 sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          headlessmc --version
+
+      # 服务端模式：先把 mod 装进 GAMEDIR，再用 HeadlessMC 起专用服务端。
+      # -eula 自动同意 EULA；-j 是 JVM 参数（不是 --jvm）。
+      - name: Export via dedicated server
+        if: ${{ github.event.inputs.mode == 'server' }}
+        run: |
+          headlessmc launch -eula \
+            -j "-Dmcreexport.out=$GAMEDIR/registry-export/registries.json" \
+            server fabric "${{ github.event.inputs.mc_version }}" || true
+
+      # 客户端模式：--headless 让 LWJGL 不渲染，--offline 用离线账户。
+      - name: Export via headless client
+        if: ${{ github.event.inputs.mode == 'client' }}
+        run: |
+          headlessmc launch --headless --offline \
+            -j "-Dmcreexport.out=$GAMEDIR/registry-export/registries.json" \
+            "${{ github.event.inputs.mc_version }}" || true
+
+      # 没产物必须红。把"没跑起来"当成"没问题"是这类流程最容易犯的错。
+      - name: Verify export
+        run: |
+          test -f "$GAMEDIR/registry-export/registries.json" \
+            || { echo "::error::导出失败，没有生成 registries.json"; exit 1; }
+          python3 scripts/verify_export.py "$GAMEDIR/registry-export/registries.json"
+
+      - name: Commit result
+        run: |
+          mkdir -p data
+          cp "$GAMEDIR/registry-export/registries.json" data/registries.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/registries.json
+          if git diff --staged --quiet; then
+            echo "注册表无变化"
+          else
+            printf '%s\n' \
+              "chore: 更新注册表导出" \
+              "" \
+              "- mc: ${{ github.event.inputs.mc_version }}" \
+              "- mode: ${{ github.event.inputs.mode }}" \
+              "- pack: ${{ github.event.inputs.pack_path }}" \
+              > /tmp/cm.txt
+            git commit -F /tmp/cm.txt
+            for i in 1 2 3; do git push && break; sleep 3; done
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-export-logs
+          path: |
+            game/registry-export/**
+            game/logs/**
+            game/crash-reports/**
+          if-no-files-found: ignore

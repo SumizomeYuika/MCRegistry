@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 本地跑出来的导出/游戏目录，不要进仓库
+game/
+registry-export/
+run/
+logs/
+
+# 系统垃圾
+.DS_Store
+*.log
+# Python
+__pycache__/
+*.pyc
