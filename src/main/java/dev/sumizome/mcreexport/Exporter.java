@@ -15,69 +15,48 @@ public final class Exporter {
 	private static volatile boolean done = false;
 
 	/**
-	 * 等注册表稳定后导出，然后结束进程。
+	 * 兜底导出：如果迟到的入口点没被触发（比如别的模组把 server/client
+	 * 入口点流程搞崩了），等一段时间后仍然导一次，免得 CI 白跑。
 	 *
-	 * 为什么必须等：所有模组的 onInitialize 是在同一个线程里按顺序同步执行的。
-	 * 如果本模组的入口点排在前面，直接导就会漏掉后面那些模组注册的方块——
-	 * 而且不会报错，只会少几百个 state 让所有 id 都错位。
-	 *
-	 * 判据：Block.BLOCK_STATE_REGISTRY 的条目数连续若干次采样不再变化，
-	 * 认为所有模组都注册完了。方块只能在 entrypoint 阶段注册（之后注册会抛异常），
-	 * 所以稳定即完整。
-	 *
-	 * 在后台线程跑，不阻塞加载流程。
+	 * 注意这里**不能**用轮询猜稳定。轮询的判据是「方块状态数连续 N 次不变」，
+	 * 而注册过程中完全可能出现停顿（某个模组在算东西），一停顿就会被误判成
+	 * 「稳定了」，导出一张缺了几百个方块、id 全部错位的表——不报错，最危险。
+	 * 所以固定等一个足够长的时间，那时注册表早已冻结。
 	 */
-	public static void exportWhenStable(int stableSamples, long intervalMs) {
+	public static void exportAsFallbackAfter(long delayMs) {
 		Thread t = new Thread(() -> {
 			try {
-				int last = -1;
-				int same = 0;
-				int polls = 0;
-				while (same < stableSamples) {
-					Thread.sleep(intervalMs);
-					polls++;
-					int n = countBlockStates();
-					if (n == last) {
-						same++;
-					} else {
-						same = 0;
-						last = n;
-					}
-					if (polls % 25 == 0) {
-						System.out.println("[mcreexport] 等待注册表稳定… 当前 " + n + " 个方块状态（已稳定 " + same + "/" + stableSamples + " 次）");
-					}
-					// 保险：最多等 3 分钟，避免因为某个模组持续注册而永远不导出
-					if (polls > 900) {
-						System.out.println("[mcreexport] 等待超时，按当前状态导出");
-						break;
-					}
-				}
-				System.out.println("[mcreexport] 注册表稳定，开始导出");
-
-				// 再让出一点时间：有些模组在 onInitialize 之后还会往
-				// 其它注册表（如 item / entity_type）补条目。
-				Thread.sleep(1500);
+				Thread.sleep(delayMs);
+				System.out.println("[mcreexport] 兜底导出触发（迟到的入口点没被调用）");
 				export();
-				System.out.println("[mcreexport] 导出完成，退出进程");
+				System.out.println("[mcreexport] 兜底导出完成，退出进程");
+				Runtime.getRuntime().halt(0);
 			} catch (Throwable e) {
 				e.printStackTrace();
 				Runtime.getRuntime().halt(2);
-				return;
 			}
-			Runtime.getRuntime().halt(0);
-		}, "mcreexport-waiter");
+		}, "mcreexport-fallback");
 		t.setDaemon(true);
 		t.start();
 	}
 
-	/** 当前方块状态表里有多少个条目。用于判断注册是否还在进行。 */
-	private static int countBlockStates() {
-		// IdMap 是 Iterable（iterator() 已过滤掉 null），直接数比按 id 探测快得多。
-		int n = 0;
-		for (Object ignored : net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY) {
-			n++;
+	/**
+	 * 同步导出并结束进程。给 server / client 入口点用。
+	 *
+	 * 为什么这时候可以放心导：这两类入口点由 Fabric 在所有 main entrypoint
+	 * 都跑完之后才调用，此时方块注册早已全部完成（注册表也已冻结，再注册
+	 * 会直接抛异常）。比起轮询猜稳定，这个时刻判定是确定性的。
+	 */
+	public static void exportAndHalt(String tag) {
+		try {
+			System.out.println("[mcreexport] " + tag + " 入口点触发，开始导出");
+			export();
+			System.out.println("[mcreexport] 导出完成，退出进程");
+			Runtime.getRuntime().halt(0);
+		} catch (Throwable e) {
+			e.printStackTrace();
+			Runtime.getRuntime().halt(2);
 		}
-		return n;
 	}
 
 	/**

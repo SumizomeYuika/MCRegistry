@@ -43,13 +43,21 @@ def cmp_ver(a, b):
 def satisfies(have, spec):
     """判断 have 是否满足 spec。spec 形如 '>=1.2.9'、'~26.1.2'、'*'、'1.2.x'。
 
-    spec 可能是 list（Minecraft 依赖常写成 ["26.1.2"]），任意一项满足即可。
+    三种特殊形态，Fabric 的语义各不相同，搞错就是一堆假阳性：
+      - list：条件是「与」不是「或」。["≥26.1", "<26.3"] 是范围，必须全满足。
+      - 空格分隔：同样是「与」。">=6.0.9-4 <6.1.0" 是范围。
+      - '*' / 空：任意版本。
     """
     if isinstance(spec, (list, tuple)):
-        return any(satisfies(have, s) for s in spec)
+        # 注意是 all 不是 any：这是范围约束，不是备选列表
+        return all(satisfies(have, s) for s in spec)
     spec = str(spec if spec is not None else '*').strip()
     if spec in ('*', ''):
         return True
+    # 范围写法 ">=x <y"，Fabric 里等价于两个条件都要满足
+    parts = spec.split()
+    if len(parts) > 1:
+        return all(satisfies(have, p) for p in parts)
     # Fabric 允许在版本末尾加 '-'，表示「这个版本的任意 build」，
     # 例如 '~26.1-' 就是 26.1 系列。去掉尾部 '-' 再比。
     spec = spec.rstrip('-').strip()
@@ -82,6 +90,14 @@ def satisfies(have, spec):
 
 
 def read_mod_meta(jar_path):
+    """读 jar 里的 fabric.mod.json。
+
+    用 strict=False 是必须的：有些模组的 json 里带了裸控制字符（换行没转义），
+    标准 json 解析会直接报 "Invalid control character"。这些 jar 在 Fabric
+    眼里是能加载的，我们没理由比它更严。
+    BOM 也要容错（just_sink 那个就是 utf-8-sig），否则会漏掉它的 depends，
+    少报依赖比多报危险得多。
+    """
     try:
         with zipfile.ZipFile(jar_path) as z:
             for cand in ('fabric.mod.json', 'META-INF/fabric.mod.json'):
@@ -89,10 +105,47 @@ def read_mod_meta(jar_path):
                     raw = z.read(cand)
                 except KeyError:
                     continue
-                return json.loads(raw.decode('utf-8', 'replace'))
+                text = raw.decode('utf-8-sig', 'replace')
+                return json.loads(text, strict=False)
     except Exception as e:
         return {'__error__': '%s: %s' % (type(e).__name__, e)}
     return None
+
+
+def read_nested_mod_ids(jar_path):
+    """读 jar 内 META-INF/jars/ 下嵌套 jar 的 mod id。
+
+    fabric-api 是个空壳，真正的子模块（fabric-resource-loader-v0、
+    fabric-networking-api-v1 等几十个 mod id）全在 jar 里包着。
+    不扫这一层，所有依赖 fabric-api 子模块的模组都会被误报成「缺依赖」。
+    """
+    ids = []
+    try:
+        with zipfile.ZipFile(jar_path) as z:
+            for name in z.namelist():
+                if not (name.startswith('META-INF/jars/') and name.endswith('.jar')):
+                    continue
+                try:
+                    import io
+                    with zipfile.ZipFile(io.BytesIO(z.read(name))) as inner:
+                        for cand in ('fabric.mod.json', 'META-INF/fabric.mod.json'):
+                            try:
+                                raw = inner.read(cand)
+                            except KeyError:
+                                continue
+                            text = raw.decode('utf-8-sig', 'replace')
+                            meta = json.loads(text, strict=False)
+                            mid = meta.get('id')
+                            if mid:
+                                ids.append(mid)
+                            ids.extend(p for p in (meta.get('provides') or [])
+                                       if isinstance(p, str))
+                            break
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    return ids
 
 
 def main():
@@ -129,6 +182,8 @@ def main():
             'version': meta.get('version') or '0.0.0',
             'jar': fn,
             'meta': meta,
+            # jar 里嵌套的 mod（fabric-api 的子模块都在这）
+            'nested': read_nested_mod_ids(p),
         }
 
     print('[deps] 解析出 %d 个 mod，%d 个没有 fabric.mod.json（多半是资源包/数据包）'
@@ -150,6 +205,8 @@ def main():
         for pv in (info['meta'].get('provides') or []):
             if isinstance(pv, str):
                 provided.add(pv)
+        # 嵌套 jar 里的子模块（fabric-api 的 fabric-*-api 全靠这层提供）
+        provided.update(info.get('nested') or [])
 
     def env_ok(info):
         env = info['meta'].get('environment') or '*'
@@ -172,14 +229,14 @@ def main():
                 missing.append((mid, info['jar'], dep_id, spec))
                 continue
             if dep_id == 'minecraft':
-                if not satisfies(args.mc, str(spec)):
+                if not satisfies(args.mc, spec):
                     badver.append((mid, info['jar'], dep_id, spec, args.mc))
             elif dep_id == 'fabricloader':
-                if not satisfies(args.loader, str(spec)):
+                if not satisfies(args.loader, spec):
                     badver.append((mid, info['jar'], dep_id, spec, args.loader))
             elif dep_id in mods:
                 have = mods[dep_id]['version']
-                if not satisfies(have, str(spec)):
+                if not satisfies(have, spec):
                     badver.append((mid, info['jar'], dep_id, spec, have))
 
     if missing:

@@ -13,6 +13,9 @@
 		"main": [
 			"dev.sumizome.mcreexport.ServerEntry"
 		],
+		"server": [
+			"dev.sumizome.mcreexport.ServerLateEntry"
+		],
 		"client": [
 			"dev.sumizome.mcreexport.ClientEntry"
 		]
