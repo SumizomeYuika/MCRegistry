@@ -137,12 +137,16 @@ jobs:
       # 客户端模式：--headless 让 LWJGL 不渲染，--offline 用离线账户。
       - name: Export via headless client
         if: ${{ github.event.inputs.mode == 'client' }}
+        # headless 客户端一旦没触发导出就会一直挂着，给个硬上限，
+        # 免得白占 runner 到 job 级的 90 分钟。
+        timeout-minutes: 15
         run: |
           OUT="$GAMEDIR/registry-export/$OUTNAME.json"
           TABLES="$GAMEDIR/registry-export/tables"
           mkdir -p "$(dirname "$OUT")" "$TABLES"
+          # 客户端入口默认等 180s 才兜底导出，CI 里压到 15s。
           headlessmc launch --headless --offline \
-            -j "-Dmcreexport.out=$OUT -Dmcreexport.outdir=$TABLES" \
+            -j "-Dmcreexport.out=$OUT -Dmcreexport.outdir=$TABLES -Dmcreexport.delay=15000" \
             "$MCVER" || echo "[warn] launch 返回非 0，看下面有没有产物"
 
       # 没产物必须红。把"没跑起来"当成"没问题"是这类流程最容易犯的错。
