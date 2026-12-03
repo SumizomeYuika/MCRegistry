@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "id": "26.1.2",
+    "name": "26.1.2",
+    "protocol": 775,
+    "dataVersion": 4790,
+    "dataSeries": "main"
+  },
+  "protocol": [
+    "minecraft:brand",
+    "minecraft:custom_payload",
+    "minecraft:custom_query",
+    "minecraft:custom_query_answer",
+    "minecraft:ping",
+    "minecraft:pong"
+  ],
+  "protocol_detail": [
+    {
+      "id": "minecraft:brand",
+      "kind": "channel",
+      "phase": "login-\u003econfig/play",
+      "direction": "both",
+      "evidence": "net.minecraft...custom.BrandPayload.TYPE.id()"
+    },
+    {
+      "id": "minecraft:custom_payload",
+      "kind": "packet",
+      "phase": "config/play",
+      "direction": "both",
+      "evidence": "CommonPacketTypes.{CLIENTBOUND,SERVERBOUND}_CUSTOM_PAYLOAD.id()"
+    },
+    {
+      "id": "minecraft:custom_query",
+      "kind": "packet",
+      "phase": "login",
+      "direction": "s2c",
+      "evidence": "LoginPacketTypes.CLIENTBOUND_CUSTOM_QUERY.id()"
+    },
+    {
+      "id": "minecraft:custom_query_answer",
+      "kind": "packet",
+      "phase": "login",
+      "direction": "c2s",
+      "evidence": "LoginPacketTypes.SERVERBOUND_CUSTOM_QUERY_ANSWER.id()"
+    },
+    {
+      "id": "minecraft:ping",
+      "kind": "packet",
+      "phase": "config/play",
+      "direction": "s2c",
+      "evidence": "CommonPacketTypes.CLIENTBOUND_PING.id()"
+    },
+    {
+      "id": "minecraft:pong",
+      "kind": "packet",
+      "phase": "config/play",
+      "direction": "c2s",
+      "evidence": "CommonPacketTypes.SERVERBOUND_PONG.id()"
+    }
+  ],
+  "fabric": {
+    "available": false,
+    "reason": "classpath 上没有 net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry（这组 jar 里没有 fabric-api，或 fabric-api 的类初始化失败: ClassNotFoundException）"
+  },
+  "mods": [
+    {
+      "id": "mcreexport",
+      "version": "1.0.0",
+      "name": "MC Registry Exporter",
+      "environment": "*",
+      "source": "mcreexport-1.0.0.jar"
+    },
+    {
+      "id": "mcreexport",
+      "version": "1.0.0",
+      "name": "MC Registry Exporter",
+      "environment": "*",
+      "source": "mcreexport-1.0.0.jar"
+    },
+    {
+      "id": "minecraft",
+      "version": "26.1.2",
+      "name": "Minecraft",
+      "source": "client.jar",
+      "builtin": true
+    },
+    {
+      "id": "minecraft",
+      "version": "26.1.2",
+      "name": "Minecraft",
+      "source": "server-26.1.2.jar",
+      "builtin": true
+    }
+  ],
+  "mods_failed": 0,
+  "notes": [
+    "服务端真正要求哪些自定义通道，只有在真正的握手时才能观测：login 阶段服务端用 custom_query 下发一个自选的 identifier（代理/登录插件常用），客户端必须原样回 custom_query_answer；config/play 阶段还有 register 列表、Velocity 的 modern forwarding 等。静态导出只能给出 jar 里声明了什么，给不出对端要什么。",
+    "protocol 里的条目分两类：kind\u003dchannel 是固定的自定义通道 id；kind\u003dpacket 是协议包类型 id，包体里带的才是任意通道名，别把 packet 当通道去注册。",
+    "26.1 的原版 jar 里已经搜不到 minecraft:register / minecraft:unregister 的字符串，说明原版不再处理这两个通道；旧资料里让 bot 先发 register 的做法对本版本不适用，通道名实际是跟着 custom_payload 包走的（例如 BungeeCord / Velocity 自己处理）。",
+    "mods 只扫顶层 fabric.mod.json；fabric-loader 的 jar-in-jar（META-INF/jars/*.jar）里的模组没有展开，需要的话得递归解包。",
+    "原版游戏 jar（client.jar）里没有 fabric.mod.json；id\u003dminecraft 这一条按 fabric-loader 运行时合成的内置模组补的，version 取自 meta（26.1.2）。",
+    "原版游戏 jar（server-26.1.2.jar）里没有 fabric.mod.json；id\u003dminecraft 这一条按 fabric-loader 运行时合成的内置模组补的，version 取自 meta（26.1.2）。"
+  ]
+}

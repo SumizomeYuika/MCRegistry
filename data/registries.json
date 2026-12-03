@@ -7010,6 +7010,8 @@
       "minecraft:confirmation"
     ]
   },
+  "registry_count": 95,
+  "entry_count": 6812,
   "blockStates": [
     {
       "id": 0,
@@ -317323,5 +317325,6 @@
       "id": 29872,
       "block": "minecraft:firefly_bush"
     }
-  ]
+  ],
+  "block_state_count": 29873
 }
