@@ -1993,7 +1993,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2901,
+      "id": 2906,
       "map_color": 53
     },
     "adorn:lime_kitchen_cupboard": {
@@ -2151,7 +2151,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2922,
+      "id": 2900,
       "map_color": 10
     },
     "create:polished_cut_scoria_slab": {
@@ -2752,7 +2752,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6003,
+      "id": 6001,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -5006,7 +5006,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2931,
+      "id": 2959,
       "map_color": 15
     },
     "create:rope": {
@@ -6531,7 +6531,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6006,
+      "id": 6008,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -6772,7 +6772,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2897,
+      "id": 2907,
       "map_color": 22
     },
     "create:pink_table_cloth": {
@@ -8208,7 +8208,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2948,
+      "id": 2955,
       "map_color": 0
     },
     "mcwstairs:quartz_platform": {
@@ -10446,7 +10446,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6010,
+      "id": 6006,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -11271,7 +11271,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2900,
+      "id": 2908,
       "map_color": 14
     },
     "cp_lib:dripstone_farmland": {
@@ -14689,7 +14689,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2926,
+      "id": 2924,
       "map_color": 0
     },
     "ecologics:walnut_sapling": {
@@ -14874,7 +14874,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 5998,
+      "id": 6003,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -17191,7 +17191,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5986,
+      "id": 5989,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -17423,7 +17423,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2944,
+      "id": 2964,
       "map_color": 56
     },
     "create:small_andesite_brick_wall": {
@@ -18346,7 +18346,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6000,
+      "id": 5998,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -18381,7 +18381,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6007,
+      "id": 6005,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -20322,7 +20322,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2935,
+      "id": 2951,
       "map_color": 40
     },
     "minecraft:waxed_exposed_copper_grate": {
@@ -22979,7 +22979,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2923,
+      "id": 2918,
       "map_color": 36
     },
     "displaydelight:cd_cornbread_stuffing": {
@@ -23553,7 +23553,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5985,
+      "id": 5986,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -23866,7 +23866,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2914,
+      "id": 2915,
       "map_color": 15
     },
     "minecraft:pitcher_crop": {
@@ -25154,7 +25154,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2896,
+      "id": 2917,
       "map_color": 28
     },
     "create:shaft": {
@@ -28003,7 +28003,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2932,
+      "id": 2958,
       "map_color": 53
     },
     "adorn:purpur_step": {
@@ -28193,7 +28193,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 5997,
+      "id": 5999,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -28822,7 +28822,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2925,
+      "id": 2930,
       "map_color": 44
     },
     "minecraft:torchflower": {
@@ -30762,7 +30762,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6011,
+      "id": 6012,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -30820,7 +30820,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2941,
+      "id": 2960,
       "map_color": 0
     },
     "diagonalwindows:connectedglass/scratched_glass_white_pane": {
@@ -31136,7 +31136,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2954,
+      "id": 2961,
       "map_color": 0
     },
     "mcwdoors:pale_oak_japanese_door": {
@@ -31904,7 +31904,7 @@
       "air": false,
       "ticking": false,
       "states": 4,
-      "id": 3341,
+      "id": 3340,
       "map_color": 6
     },
     "mcwwindows:jungle_blinds": {
@@ -33831,7 +33831,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2899,
+      "id": 2914,
       "map_color": 25
     },
     "biomesoplenty:cut_black_sandstone": {
@@ -34469,7 +34469,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2963,
+      "id": 2933,
       "map_color": 0
     },
     "adorn:biomesoplenty/dead_chair": {
@@ -35264,7 +35264,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2966,
+      "id": 2949,
       "map_color": 0
     },
     "drinkbeer:spice_dried_eglia_bud": {
@@ -35969,7 +35969,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5991,
+      "id": 5982,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -36489,7 +36489,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2906,
+      "id": 2902,
       "map_color": 34
     },
     "biomesoplenty:thermal_calcite_vent": {
@@ -36568,7 +36568,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2958,
+      "id": 2970,
       "map_color": 34
     },
     "mcwdoors:mangrove_stable_head_door": {
@@ -37055,7 +37055,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5990,
+      "id": 5984,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -37241,7 +37241,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2962,
+      "id": 2934,
       "map_color": 0
     },
     "adorn:biomesoplenty/umbran_kitchen_counter": {
@@ -38099,7 +38099,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2957,
+      "id": 2946,
       "map_color": 0
     },
     "kaleidoscope_chinesefood:doll_3": {
@@ -38921,7 +38921,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6008,
+      "id": 6007,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -39581,7 +39581,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2955,
+      "id": 2929,
       "map_color": 0
     },
     "biomesoplenty:algal_end_stone": {
@@ -39908,7 +39908,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6001,
+      "id": 6002,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -41464,7 +41464,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2907,
+      "id": 2897,
       "map_color": 19
     },
     "minecraft:magenta_concrete": {
@@ -42706,7 +42706,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2945,
+      "id": 2954,
       "map_color": 0
     },
     "diagonalwindows:connectedglass/clear_glass_pink_pane": {
@@ -42761,7 +42761,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2950,
+      "id": 2948,
       "map_color": 0
     },
     "ecologics:azalea_pressure_plate": {
@@ -44156,7 +44156,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6012,
+      "id": 6010,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -46335,7 +46335,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2909,
+      "id": 2911,
       "map_color": 13
     },
     "mcwstairs:oak_loft_stairs": {
@@ -48307,7 +48307,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2956,
+      "id": 2944,
       "map_color": 0
     },
     "mcwdoors:jungle_cottage_door": {
@@ -49937,7 +49937,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2947,
+      "id": 2937,
       "map_color": 0
     },
     "minecraft:candle": {
@@ -50109,7 +50109,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2912,
+      "id": 2922,
       "map_color": 21
     },
     "displaydelight:ed_plated_sugar_cookie": {
@@ -50629,7 +50629,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2951,
+      "id": 2947,
       "map_color": 26
     },
     "minecraft:iron_chain": {
@@ -50659,7 +50659,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2938,
+      "id": 2943,
       "map_color": 0
     },
     "create:factory_gauge": {
@@ -52114,7 +52114,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2929,
+      "id": 2935,
       "map_color": 11
     },
     "mcwstairs:sandstone_compact_stairs": {
@@ -53674,7 +53674,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2898,
+      "id": 2909,
       "map_color": 26
     },
     "create:polished_cut_deepslate_wall": {
@@ -55703,7 +55703,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 5995,
+      "id": 5996,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -55775,7 +55775,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2967,
+      "id": 2938,
       "map_color": 0
     },
     "adorn:biomesoplenty/umbran_step": {
@@ -56977,7 +56977,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2969,
+      "id": 2927,
       "map_color": 0
     },
     "storagedrawers:birch_half_drawers_4": {
@@ -57325,7 +57325,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5987,
+      "id": 5990,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -59391,7 +59391,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2970,
+      "id": 2942,
       "map_color": 0
     },
     "create:copycat_step": {
@@ -60090,7 +60090,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2959,
+      "id": 2931,
       "map_color": 18
     },
     "adorn:cherry_kitchen_counter": {
@@ -60350,7 +60350,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2902,
+      "id": 2920,
       "map_color": 20
     },
     "minecraft:green_glazed_terracotta": {
@@ -60523,7 +60523,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2946,
+      "id": 2953,
       "map_color": 0
     },
     "travelersbackpack:skeleton": {
@@ -63191,7 +63191,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 5996,
+      "id": 5995,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -64405,7 +64405,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2961,
+      "id": 2925,
       "map_color": 0
     },
     "waystones:amethyst_sharestone": {
@@ -64416,7 +64416,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6009,
+      "id": 6004,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -65139,7 +65139,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6002,
+      "id": 6000,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -65595,7 +65595,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2942,
+      "id": 2939,
       "map_color": 0
     },
     "minecraft:chiseled_quartz_block": {
@@ -67760,7 +67760,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2910,
+      "id": 2913,
       "map_color": 35
     },
     "adorn:pale_oak_chair": {
@@ -67939,7 +67939,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2930,
+      "id": 2956,
       "map_color": 2
     },
     "adorn:biomesoplenty/willow_drawer": {
@@ -70763,7 +70763,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2936,
+      "id": 2966,
       "map_color": 0
     },
     "adorn:cut_red_sandstone_post": {
@@ -73282,7 +73282,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5984,
+      "id": 5991,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -73795,7 +73795,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6004,
+      "id": 6009,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -74513,7 +74513,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2911,
+      "id": 2904,
       "map_color": 23
     },
     "minecraft:cyan_concrete": {
@@ -75380,7 +75380,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2953,
+      "id": 2950,
       "map_color": 0
     },
     "create:brown_sail": {
@@ -75985,7 +75985,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2916,
+      "id": 2912,
       "map_color": 18
     },
     "create:gantry_carriage": {
@@ -76194,7 +76194,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2939,
+      "id": 2941,
       "map_color": 36
     },
     "displaydelight:steak_and_potatoes": {
@@ -78122,7 +78122,7 @@
       "air": false,
       "ticking": false,
       "states": 4,
-      "id": 3342,
+      "id": 3341,
       "map_color": 6
     },
     "adorn:wall_caution_sign": {
@@ -78589,7 +78589,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5982,
+      "id": 5987,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -80041,7 +80041,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2903,
+      "id": 2898,
       "map_color": 27
     },
     "kaleidoscope_cookery:suspicious_stir_fry": {
@@ -81256,7 +81256,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2943,
+      "id": 2952,
       "map_color": 0
     },
     "mcwwindows:bricks_pane_window": {
@@ -82436,7 +82436,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2918,
+      "id": 2916,
       "map_color": 17
     },
     "displaydelight:ed_mac_and_cheese": {
@@ -83798,7 +83798,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2895,
+      "id": 2919,
       "map_color": 15
     },
     "cp_lib:biomass_embryo_block": {
@@ -84305,7 +84305,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2905,
+      "id": 2899,
       "map_color": 16
     },
     "adorn:biomesoplenty/white_sandstone_post": {
@@ -84770,7 +84770,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2913,
+      "id": 2895,
       "map_color": 26
     },
     "thecopperierage:waxed_weathered_copper_button": {
@@ -84897,7 +84897,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2924,
+      "id": 2957,
       "map_color": 0
     },
     "biomesoplenty:dead_grass": {
@@ -86962,7 +86962,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2908,
+      "id": 2896,
       "map_color": 28
     },
     "biomesoplenty:hellbark_log": {
@@ -87542,7 +87542,7 @@
       "air": false,
       "ticking": false,
       "states": 160,
-      "id": 5989,
+      "id": 5985,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -89340,7 +89340,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2964,
+      "id": 2969,
       "map_color": 13
     },
     "cp_lib:diamond_seeds": {
@@ -89748,7 +89748,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2920,
+      "id": 2923,
       "map_color": 8
     },
     "mcwdoors:acacia_paper_door": {
@@ -90427,7 +90427,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2917,
+      "id": 2910,
       "map_color": 18
     },
     "kaleidoscope_tavern:string_lights_orange": {
@@ -92232,7 +92232,7 @@
       "air": false,
       "ticking": false,
       "states": 4,
-      "id": 3340,
+      "id": 3342,
       "map_color": 6
     },
     "kaleidoscope_tavern:ginkgo_incense": {
@@ -93352,7 +93352,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2919,
+      "id": 2905,
       "map_color": 29
     },
     "mcwwindows:crimson_blinds": {
@@ -93380,7 +93380,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2949,
+      "id": 2965,
       "map_color": 28
     },
     "mcwbridges:spruce_log_bridge_stair": {
@@ -93419,7 +93419,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2968,
+      "id": 2945,
       "map_color": 0
     },
     "adorn:biomesoplenty/magic_post": {
@@ -93586,7 +93586,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2915,
+      "id": 2901,
       "map_color": 56
     },
     "mcwwindows:mangrove_plank_window": {
@@ -93967,7 +93967,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 6005,
+      "id": 6011,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -96610,7 +96610,7 @@
       "air": false,
       "ticking": false,
       "states": 80,
-      "id": 5999,
+      "id": 5997,
       "map_color": 0,
       "tags": [
         "artifacts:mineable/digging_claws",
@@ -97313,7 +97313,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2965,
+      "id": 2926,
       "map_color": 10
     },
     "simple_copper_pipes:waxed_oxidized_copper_pipe": {
@@ -98145,7 +98145,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2927,
+      "id": 2963,
       "map_color": 44
     },
     "create:light_blue_seat": {
@@ -101122,7 +101122,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2960,
+      "id": 2967,
       "map_color": 0
     },
     "adorn:biomesoplenty/mahogany_step": {
@@ -102786,7 +102786,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2904,
+      "id": 2903,
       "map_color": 24
     },
     "adorn:light_gray_wood_stairs": {
@@ -103386,7 +103386,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2933,
+      "id": 2940,
       "map_color": 0
     },
     "minecraft:brown_wool": {
@@ -104611,7 +104611,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2937,
+      "id": 2932,
       "map_color": 21
     },
     "travelersbackpack:blaze": {
@@ -105875,7 +105875,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2934,
+      "id": 2962,
       "map_color": 0
     },
     "displaydelight:fried_rice": {
@@ -105929,7 +105929,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2940,
+      "id": 2968,
       "map_color": 0
     },
     "create:small_ochrum_brick_wall": {
@@ -106638,7 +106638,7 @@
       "air": false,
       "ticking": false,
       "states": 512,
-      "id": 2952,
+      "id": 2936,
       "map_color": 15
     },
     "adorn:biomesoplenty/smooth_black_sandstone_step": {
