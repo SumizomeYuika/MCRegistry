@@ -1,0 +1,2752 @@
+{
+  "meta": {
+    "id": "26.1.2",
+    "name": "26.1.2",
+    "protocol": 775,
+    "dataVersion": 4790,
+    "dataSeries": "main"
+  },
+  "protocol": [
+    "minecraft:brand",
+    "minecraft:custom_payload",
+    "minecraft:custom_query",
+    "minecraft:custom_query_answer",
+    "minecraft:ping",
+    "minecraft:pong"
+  ],
+  "protocol_detail": [
+    {
+      "id": "minecraft:brand",
+      "kind": "channel",
+      "phase": "login-\u003econfig/play",
+      "direction": "both",
+      "evidence": "net.minecraft...custom.BrandPayload.TYPE.id()"
+    },
+    {
+      "id": "minecraft:custom_payload",
+      "kind": "packet",
+      "phase": "config/play",
+      "direction": "both",
+      "evidence": "CommonPacketTypes.{CLIENTBOUND,SERVERBOUND}_CUSTOM_PAYLOAD.id()"
+    },
+    {
+      "id": "minecraft:custom_query",
+      "kind": "packet",
+      "phase": "login",
+      "direction": "s2c",
+      "evidence": "LoginPacketTypes.CLIENTBOUND_CUSTOM_QUERY.id()"
+    },
+    {
+      "id": "minecraft:custom_query_answer",
+      "kind": "packet",
+      "phase": "login",
+      "direction": "c2s",
+      "evidence": "LoginPacketTypes.SERVERBOUND_CUSTOM_QUERY_ANSWER.id()"
+    },
+    {
+      "id": "minecraft:ping",
+      "kind": "packet",
+      "phase": "config/play",
+      "direction": "s2c",
+      "evidence": "CommonPacketTypes.CLIENTBOUND_PING.id()"
+    },
+    {
+      "id": "minecraft:pong",
+      "kind": "packet",
+      "phase": "config/play",
+      "direction": "c2s",
+      "evidence": "CommonPacketTypes.SERVERBOUND_PONG.id()"
+    }
+  ],
+  "fabric": {
+    "available": true,
+    "play_c2s": [],
+    "play_s2c": [],
+    "config_c2s": [],
+    "config_s2c": []
+  },
+  "mods": [
+    {
+      "id": "addonslib",
+      "version": "26.1.2-1.1",
+      "name": "AddonsLib",
+      "environment": "*",
+      "source": "addonslib-fabric-26.1.2-1.1.jar"
+    },
+    {
+      "id": "addonslib",
+      "version": "26.1.2-1.1",
+      "name": "AddonsLib",
+      "environment": "*",
+      "source": "addonslib-fabric-26.1.2-1.1.jar"
+    },
+    {
+      "id": "adorn",
+      "version": "8.0.0+26.1.2",
+      "name": "Adorn",
+      "source": "Adorn-8.0.0+26.1.2-fabric.jar"
+    },
+    {
+      "id": "adorn",
+      "version": "8.0.0+26.1.2",
+      "name": "Adorn",
+      "source": "Adorn-8.0.0+26.1.2-fabric.jar"
+    },
+    {
+      "id": "advancednetherite",
+      "version": "2.4.1-26.1.2",
+      "name": "Advanced Netherite",
+      "environment": "*",
+      "source": "[高级下界合金] advancednetherite-fabric-2.4.1-26.1.2.jar"
+    },
+    {
+      "id": "advancednetherite",
+      "version": "2.4.1-26.1.2",
+      "name": "Advanced Netherite",
+      "environment": "*",
+      "source": "[高级下界合金] advancednetherite-fabric-2.4.1-26.1.2.jar"
+    },
+    {
+      "id": "appleskin",
+      "version": "3.0.10+mc26.1.2",
+      "name": "AppleSkin",
+      "environment": "*",
+      "source": "[苹果皮] appleskin-fabric-mc26.1.2-3.0.10.jar"
+    },
+    {
+      "id": "appleskin",
+      "version": "3.0.10+mc26.1.2",
+      "name": "AppleSkin",
+      "environment": "*",
+      "source": "[苹果皮] appleskin-fabric-mc26.1.2-3.0.10.jar"
+    },
+    {
+      "id": "architectury",
+      "version": "20.1.14",
+      "name": "Architectury",
+      "environment": "*",
+      "source": "architectury-fabric-20.1.14.jar"
+    },
+    {
+      "id": "architectury",
+      "version": "20.1.14",
+      "name": "Architectury",
+      "environment": "*",
+      "source": "architectury-fabric-20.1.14.jar"
+    },
+    {
+      "id": "armor-hider",
+      "version": "0.13.4+mc-26.1.0-2",
+      "name": "armor-hider",
+      "environment": "*",
+      "source": "armor-hider-fabric-0.13.4+mc-26.1.0-2.jar"
+    },
+    {
+      "id": "armor-hider",
+      "version": "0.13.4+mc-26.1.0-2",
+      "name": "armor-hider",
+      "environment": "*",
+      "source": "armor-hider-fabric-0.13.4+mc-26.1.0-2.jar"
+    },
+    {
+      "id": "artifacts",
+      "version": "15.1.1",
+      "name": "Artifacts",
+      "environment": "*",
+      "source": "[奇异饰品] artifacts-fabric-15.1.1.jar"
+    },
+    {
+      "id": "artifacts",
+      "version": "15.1.1",
+      "name": "Artifacts",
+      "environment": "*",
+      "source": "[奇异饰品] artifacts-fabric-15.1.1.jar"
+    },
+    {
+      "id": "attributefix",
+      "version": "26.1.2.3",
+      "name": "AttributeFix",
+      "environment": "*",
+      "source": "[属性修复] AttributeFix-fabric-MC26.1.2-26.1.2.3.jar"
+    },
+    {
+      "id": "attributefix",
+      "version": "26.1.2.3",
+      "name": "AttributeFix",
+      "environment": "*",
+      "source": "[属性修复] AttributeFix-fabric-MC26.1.2-26.1.2.3.jar"
+    },
+    {
+      "id": "balm",
+      "version": "26.1.2.14",
+      "name": "Balm",
+      "environment": "*",
+      "source": "balm-fabric-26.1.2-26.1.2.14.jar"
+    },
+    {
+      "id": "balm",
+      "version": "26.1.2.14",
+      "name": "Balm",
+      "environment": "*",
+      "source": "balm-fabric-26.1.2-26.1.2.14.jar"
+    },
+    {
+      "id": "barteringstation",
+      "version": "26.1.0",
+      "name": "Bartering Station",
+      "environment": "*",
+      "source": "[易物站] BarteringStation-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "barteringstation",
+      "version": "26.1.0",
+      "name": "Bartering Station",
+      "environment": "*",
+      "source": "[易物站] BarteringStation-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "bendable_cuboids",
+      "version": "2.0.2+mc.26.1.2",
+      "name": "Bendable Cuboids Library",
+      "environment": "client",
+      "source": "BendableCuboidsMerged-2.0.2+mc.26.1.2.jar"
+    },
+    {
+      "id": "bendable_cuboids",
+      "version": "2.0.2+mc.26.1.2",
+      "name": "Bendable Cuboids Library",
+      "environment": "client",
+      "source": "BendableCuboidsMerged-2.0.2+mc.26.1.2.jar"
+    },
+    {
+      "id": "better-multidimensional-trip",
+      "version": "1.0.6",
+      "name": "Better Multidimensional Trip",
+      "environment": "*",
+      "source": "better-multidimensional-trip-1.0.6.jar"
+    },
+    {
+      "id": "better-multidimensional-trip",
+      "version": "1.0.6",
+      "name": "Better Multidimensional Trip",
+      "environment": "*",
+      "source": "better-multidimensional-trip-1.0.6.jar"
+    },
+    {
+      "id": "betterdeserttemples",
+      "version": "26.1.2-Fabric-5.1.1",
+      "name": "YUNG\u0027s Better Desert Temples",
+      "environment": "*",
+      "source": "[YUNG的沙漠神殿优化] YungsBetterDesertTemples-26.1.2-Fabric-5.1.1.jar"
+    },
+    {
+      "id": "betterdeserttemples",
+      "version": "26.1.2-Fabric-5.1.1",
+      "name": "YUNG\u0027s Better Desert Temples",
+      "environment": "*",
+      "source": "[YUNG的沙漠神殿优化] YungsBetterDesertTemples-26.1.2-Fabric-5.1.1.jar"
+    },
+    {
+      "id": "betterdungeons",
+      "version": "26.1.2-Fabric-6.1.1",
+      "name": "YUNG\u0027s Better Dungeons",
+      "environment": "*",
+      "source": "[YUNG 的地牢优化] YungsBetterDungeons-26.1.2-Fabric-6.1.1.jar"
+    },
+    {
+      "id": "betterdungeons",
+      "version": "26.1.2-Fabric-6.1.1",
+      "name": "YUNG\u0027s Better Dungeons",
+      "environment": "*",
+      "source": "[YUNG 的地牢优化] YungsBetterDungeons-26.1.2-Fabric-6.1.1.jar"
+    },
+    {
+      "id": "betterfortresses",
+      "version": "26.1.2-Fabric-4.1.1",
+      "name": "YUNG\u0027s Better Nether Fortresses",
+      "environment": "*",
+      "source": "[YUNG 的下界要塞优化] YungsBetterNetherFortresses-26.1.2-Fabric-4.1.1.jar"
+    },
+    {
+      "id": "betterfortresses",
+      "version": "26.1.2-Fabric-4.1.1",
+      "name": "YUNG\u0027s Better Nether Fortresses",
+      "environment": "*",
+      "source": "[YUNG 的下界要塞优化] YungsBetterNetherFortresses-26.1.2-Fabric-4.1.1.jar"
+    },
+    {
+      "id": "betterjungletemples",
+      "version": "26.1.2-Fabric-4.1.1",
+      "name": "YUNG\u0027s Better Jungle Temples",
+      "environment": "*",
+      "source": "[YUNG的丛林神庙优化] YungsBetterJungleTemples-26.1.2-Fabric-4.1.1.jar"
+    },
+    {
+      "id": "betterjungletemples",
+      "version": "26.1.2-Fabric-4.1.1",
+      "name": "YUNG\u0027s Better Jungle Temples",
+      "environment": "*",
+      "source": "[YUNG的丛林神庙优化] YungsBetterJungleTemples-26.1.2-Fabric-4.1.1.jar"
+    },
+    {
+      "id": "bettermineshafts",
+      "version": "26.1.2-Fabric-6.1.1",
+      "name": "YUNG\u0027s Better Mineshafts",
+      "environment": "*",
+      "source": "[YUNG 的矿井优化] YungsBetterMineshafts-26.1.2-Fabric-6.1.1.jar"
+    },
+    {
+      "id": "bettermineshafts",
+      "version": "26.1.2-Fabric-6.1.1",
+      "name": "YUNG\u0027s Better Mineshafts",
+      "environment": "*",
+      "source": "[YUNG 的矿井优化] YungsBetterMineshafts-26.1.2-Fabric-6.1.1.jar"
+    },
+    {
+      "id": "betterstrongholds",
+      "version": "26.1.2-Fabric-6.1.1",
+      "name": "YUNG\u0027s Better Strongholds",
+      "environment": "*",
+      "source": "[YUNG 的要塞优化] YungsBetterStrongholds-26.1.2-Fabric-6.1.1.jar"
+    },
+    {
+      "id": "betterstrongholds",
+      "version": "26.1.2-Fabric-6.1.1",
+      "name": "YUNG\u0027s Better Strongholds",
+      "environment": "*",
+      "source": "[YUNG 的要塞优化] YungsBetterStrongholds-26.1.2-Fabric-6.1.1.jar"
+    },
+    {
+      "id": "betterthanmending",
+      "version": "2.3.0",
+      "name": "BetterThanMending",
+      "environment": "*",
+      "source": "[更好的经验修补] BetterThanMending-2.3.0-merged.jar"
+    },
+    {
+      "id": "betterthanmending",
+      "version": "2.3.0",
+      "name": "BetterThanMending",
+      "environment": "*",
+      "source": "[更好的经验修补] BetterThanMending-2.3.0-merged.jar"
+    },
+    {
+      "id": "bettertridents",
+      "version": "26.1.0",
+      "name": "Better Tridents",
+      "environment": "*",
+      "source": "[更好的三叉戟] BetterTridents-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "bettertridents",
+      "version": "26.1.0",
+      "name": "Better Tridents",
+      "environment": "*",
+      "source": "[更好的三叉戟] BetterTridents-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "biomesoplenty",
+      "version": "26.1.2.0.22",
+      "name": "BiomesOPlenty",
+      "environment": "*",
+      "source": "[超多生物群系] BiomesOPlenty-fabric-26.1.2-26.1.2.0.22.jar"
+    },
+    {
+      "id": "biomesoplenty",
+      "version": "26.1.2.0.22",
+      "name": "BiomesOPlenty",
+      "environment": "*",
+      "source": "[超多生物群系] BiomesOPlenty-fabric-26.1.2-26.1.2.0.22.jar"
+    },
+    {
+      "id": "bowinfinityfix",
+      "version": "3.2.0",
+      "name": "Bow Infinity Fix",
+      "environment": "*",
+      "source": "[无限附魔修复] BowInfinityFix-26.1-fabric-3.2.0.jar"
+    },
+    {
+      "id": "bowinfinityfix",
+      "version": "3.2.0",
+      "name": "Bow Infinity Fix",
+      "environment": "*",
+      "source": "[无限附魔修复] BowInfinityFix-26.1-fabric-3.2.0.jar"
+    },
+    {
+      "id": "carryon",
+      "version": "2.10.0",
+      "name": "Carry On",
+      "environment": "*",
+      "source": "[搬运] carryon-fabric-26.1.2-2.10.0.jar"
+    },
+    {
+      "id": "carryon",
+      "version": "2.10.0",
+      "name": "Carry On",
+      "environment": "*",
+      "source": "[搬运] carryon-fabric-26.1.2-2.10.0.jar"
+    },
+    {
+      "id": "charmofundyingreborn",
+      "version": "1.0.4-beta",
+      "name": "Charm of Undying: Reborn",
+      "environment": "*",
+      "source": "CharmOfUndyingReborn-Fabric26.x-1.0.4-beta.jar"
+    },
+    {
+      "id": "charmofundyingreborn",
+      "version": "1.0.4-beta",
+      "name": "Charm of Undying: Reborn",
+      "environment": "*",
+      "source": "CharmOfUndyingReborn-Fabric26.x-1.0.4-beta.jar"
+    },
+    {
+      "id": "chiikawa",
+      "version": "0.0.8",
+      "name": "Chiikawa",
+      "environment": "*",
+      "source": "[吉伊卡哇] chiikawa-fabric-26.1.2-0.0.8.jar"
+    },
+    {
+      "id": "chiikawa",
+      "version": "0.0.8",
+      "name": "Chiikawa",
+      "environment": "*",
+      "source": "[吉伊卡哇] chiikawa-fabric-26.1.2-0.0.8.jar"
+    },
+    {
+      "id": "cloth-config",
+      "version": "26.1.154",
+      "name": "Cloth Config v26.1",
+      "source": "cloth-config-26.1.154.jar"
+    },
+    {
+      "id": "cloth-config",
+      "version": "26.1.154",
+      "name": "Cloth Config v26.1",
+      "source": "cloth-config-26.1.154.jar"
+    },
+    {
+      "id": "clumps",
+      "version": "26.1.2.1",
+      "name": "Clumps",
+      "environment": "*",
+      "source": "[经验机制改革] Clumps-fabric-26.1.2-26.1.2.1.jar"
+    },
+    {
+      "id": "clumps",
+      "version": "26.1.2.1",
+      "name": "Clumps",
+      "environment": "*",
+      "source": "[经验机制改革] Clumps-fabric-26.1.2-26.1.2.1.jar"
+    },
+    {
+      "id": "collective",
+      "version": "8.32",
+      "name": "Collective",
+      "environment": "*",
+      "source": "collective-26.1.2-8.32.jar"
+    },
+    {
+      "id": "collective",
+      "version": "8.32",
+      "name": "Collective",
+      "environment": "*",
+      "source": "collective-26.1.2-8.32.jar"
+    },
+    {
+      "id": "connectedglass",
+      "version": "1.1.14",
+      "name": "Connected Glass",
+      "environment": "*",
+      "source": "connectedglass-1.1.14-fabric-mc26.1.jar"
+    },
+    {
+      "id": "connectedglass",
+      "version": "1.1.14",
+      "name": "Connected Glass",
+      "environment": "*",
+      "source": "connectedglass-1.1.14-fabric-mc26.1.jar"
+    },
+    {
+      "id": "cp_lib",
+      "version": "5.0.26-lite",
+      "name": "Croparium",
+      "environment": "*",
+      "source": "[矿石种植工艺] [cone补丁版]cp_lib-5.0.26-lite-fabric-26.1.2 .jar"
+    },
+    {
+      "id": "cp_lib",
+      "version": "5.0.26-lite",
+      "name": "Croparium",
+      "environment": "*",
+      "source": "[矿石种植工艺] [cone补丁版]cp_lib-5.0.26-lite-fabric-26.1.2 .jar"
+    },
+    {
+      "id": "create",
+      "version": "6.0.9-4",
+      "name": "Create Fly",
+      "environment": "*",
+      "source": "[机械动力飞越版] create-fly-26.1.2-6.0.9-4.jar"
+    },
+    {
+      "id": "create",
+      "version": "6.0.9-4",
+      "name": "Create Fly",
+      "environment": "*",
+      "source": "[机械动力飞越版] create-fly-26.1.2-6.0.9-4.jar"
+    },
+    {
+      "id": "create_dragons_plus",
+      "version": "1.11.4-p1",
+      "name": "Create: Dragons Plus",
+      "environment": "*",
+      "source": "[机械动力：龙+] create-dragons-plus-fly-26.1.2-1.11.4-p1.jar"
+    },
+    {
+      "id": "create_dragons_plus",
+      "version": "1.11.4-p1",
+      "name": "Create: Dragons Plus",
+      "environment": "*",
+      "source": "[机械动力：龙+] create-dragons-plus-fly-26.1.2-1.11.4-p1.jar"
+    },
+    {
+      "id": "create_enchantment_industry",
+      "version": "2.5.2-c",
+      "name": "Create: Enchantment Industry Fly",
+      "environment": "*",
+      "source": "[机械动力：附魔工业] create-enchantment-industry-fly-26.1.2-2.5.2-c.jar"
+    },
+    {
+      "id": "create_enchantment_industry",
+      "version": "2.5.2-c",
+      "name": "Create: Enchantment Industry Fly",
+      "environment": "*",
+      "source": "[机械动力：附魔工业] create-enchantment-industry-fly-26.1.2-2.5.2-c.jar"
+    },
+    {
+      "id": "cristellib",
+      "version": "3.1.11",
+      "name": "Cristel Lib",
+      "environment": "*",
+      "source": "cristellib-fabric-26.1.2-3.1.11.jar"
+    },
+    {
+      "id": "cristellib",
+      "version": "3.1.11",
+      "name": "Cristel Lib",
+      "environment": "*",
+      "source": "cristellib-fabric-26.1.2-3.1.11.jar"
+    },
+    {
+      "id": "customskinloader-bootstrap",
+      "version": "15.0.1",
+      "name": "CustomSkinLoader Bootstrap",
+      "environment": "client",
+      "source": "[万用皮肤补丁] CustomSkinLoader_Universal-15.0.1.jar"
+    },
+    {
+      "id": "customskinloader-bootstrap",
+      "version": "15.0.1",
+      "name": "CustomSkinLoader Bootstrap",
+      "environment": "client",
+      "source": "[万用皮肤补丁] CustomSkinLoader_Universal-15.0.1.jar"
+    },
+    {
+      "id": "deermod",
+      "version": "0.7.0+26.1",
+      "name": "Deer Mod",
+      "environment": "*",
+      "source": "deermod-fabric-0.7.0+26.1.jar"
+    },
+    {
+      "id": "deermod",
+      "version": "0.7.0+26.1",
+      "name": "Deer Mod",
+      "environment": "*",
+      "source": "deermod-fabric-0.7.0+26.1.jar"
+    },
+    {
+      "id": "delightlib",
+      "version": "26.05.18-26.1-fabric",
+      "name": "Delight Lib",
+      "environment": "*",
+      "source": "delightlib-26.05.18-26.1-fabric.jar"
+    },
+    {
+      "id": "delightlib",
+      "version": "26.05.18-26.1-fabric",
+      "name": "Delight Lib",
+      "environment": "*",
+      "source": "delightlib-26.05.18-26.1-fabric.jar"
+    },
+    {
+      "id": "diagonalfences",
+      "version": "26.1.0",
+      "name": "Diagonal Fences",
+      "environment": "*",
+      "source": "DiagonalFences-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "diagonalfences",
+      "version": "26.1.0",
+      "name": "Diagonal Fences",
+      "environment": "*",
+      "source": "DiagonalFences-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "diagonalwindows",
+      "version": "26.1.0",
+      "name": "Diagonal Windows",
+      "environment": "*",
+      "source": "DiagonalWindows-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "diagonalwindows",
+      "version": "26.1.0",
+      "name": "Diagonal Windows",
+      "environment": "*",
+      "source": "DiagonalWindows-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "displaydelight",
+      "version": "1.8.3-mc26.1.2",
+      "name": "Display Delight [Fabric]",
+      "environment": "*",
+      "source": "display-delight-1.8.3-mc26.1.2.jar"
+    },
+    {
+      "id": "displaydelight",
+      "version": "1.8.3-mc26.1.2",
+      "name": "Display Delight [Fabric]",
+      "environment": "*",
+      "source": "display-delight-1.8.3-mc26.1.2.jar"
+    },
+    {
+      "id": "dragondropselytra",
+      "version": "3.6",
+      "name": "Dragon Drops Elytra",
+      "environment": "*",
+      "source": "[末影龙掉落鞘翅] dragondropselytra-26.1.2-3.6.jar"
+    },
+    {
+      "id": "dragondropselytra",
+      "version": "3.6",
+      "name": "Dragon Drops Elytra",
+      "environment": "*",
+      "source": "[末影龙掉落鞘翅] dragondropselytra-26.1.2-3.6.jar"
+    },
+    {
+      "id": "drinkbeer",
+      "version": "1.4.0+fabric",
+      "name": "DrinkBeer Refill",
+      "environment": "*",
+      "source": "[喝啤酒啦：再来一杯] drinkbeer-refill-26.1.2-fabric-1.4.0+fabric.jar"
+    },
+    {
+      "id": "drinkbeer",
+      "version": "1.4.0+fabric",
+      "name": "DrinkBeer Refill",
+      "environment": "*",
+      "source": "[喝啤酒啦：再来一杯] drinkbeer-refill-26.1.2-fabric-1.4.0+fabric.jar"
+    },
+    {
+      "id": "easyanvils",
+      "version": "26.1.4",
+      "name": "Easy Anvils",
+      "environment": "*",
+      "source": "[简易铁砧] EasyAnvils-v26.1.4-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "easyanvils",
+      "version": "26.1.4",
+      "name": "Easy Anvils",
+      "environment": "*",
+      "source": "[简易铁砧] EasyAnvils-v26.1.4-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "easyshulkerboxes",
+      "version": "26.1.4",
+      "name": "Easy Shulker Boxes",
+      "environment": "*",
+      "source": "EasyShulkerBoxes-v26.1.4-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "easyshulkerboxes",
+      "version": "26.1.4",
+      "name": "Easy Shulker Boxes",
+      "environment": "*",
+      "source": "EasyShulkerBoxes-v26.1.4-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "eclipticseasons",
+      "version": "26.1.2-fabric-0.15.0-rc-4-1",
+      "name": "Ecliptic Seasons : Fabricated",
+      "environment": "*",
+      "source": "EclipticSeasons-Fabricated-26.1.2-fabric-0.15.0-rc-4-1.jar"
+    },
+    {
+      "id": "eclipticseasons",
+      "version": "26.1.2-fabric-0.15.0-rc-4-1",
+      "name": "Ecliptic Seasons : Fabricated",
+      "environment": "*",
+      "source": "EclipticSeasons-Fabricated-26.1.2-fabric-0.15.0-rc-4-1.jar"
+    },
+    {
+      "id": "eclipticseasons_bundles",
+      "version": "0.18.0.2",
+      "name": "Ecliptic Seasons : Bundles",
+      "environment": "*",
+      "source": "EclipticSeasons-Bundles-0.18.0.2.jar"
+    },
+    {
+      "id": "eclipticseasons_bundles",
+      "version": "0.18.0.2",
+      "name": "Ecliptic Seasons : Bundles",
+      "environment": "*",
+      "source": "EclipticSeasons-Bundles-0.18.0.2.jar"
+    },
+    {
+      "id": "ecologics",
+      "version": "2.5.3",
+      "name": "Ecologics",
+      "environment": "*",
+      "source": "[丰富的生态] Ecologics-NeoFab-26.1.2-2.5.3.jar"
+    },
+    {
+      "id": "ecologics",
+      "version": "2.5.3",
+      "name": "Ecologics",
+      "environment": "*",
+      "source": "[丰富的生态] Ecologics-NeoFab-26.1.2-2.5.3.jar"
+    },
+    {
+      "id": "emotecraft",
+      "version": "3.3.0-b.build.164",
+      "name": "Emotecraft",
+      "environment": "*",
+      "source": "[表情工艺] emotecraft-for-MC26.1.2-3.3.0-b.build.164.jar"
+    },
+    {
+      "id": "emotecraft",
+      "version": "3.3.0-b.build.164",
+      "name": "Emotecraft",
+      "environment": "*",
+      "source": "[表情工艺] emotecraft-for-MC26.1.2-3.3.0-b.build.164.jar"
+    },
+    {
+      "id": "enchantinginfuser",
+      "version": "26.1.0",
+      "name": "Enchanting Infuser",
+      "environment": "*",
+      "source": "[附魔灌注台] EnchantingInfuser-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "enchantinginfuser",
+      "version": "26.1.0",
+      "name": "Enchanting Infuser",
+      "environment": "*",
+      "source": "[附魔灌注台] EnchantingInfuser-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "enderitemod",
+      "version": "1.8.3",
+      "name": "Enderite Mod",
+      "environment": "*",
+      "source": "[末影合金] enderitemod-fabric-26.1.2-1.8.3.jar"
+    },
+    {
+      "id": "enderitemod",
+      "version": "1.8.3",
+      "name": "Enderite Mod",
+      "environment": "*",
+      "source": "[末影合金] enderitemod-fabric-26.1.2-1.8.3.jar"
+    },
+    {
+      "id": "entityculling",
+      "version": "1.10.5",
+      "name": "EntityCulling",
+      "source": "[实体渲染机制优化] entityculling-fabric-1.10.5-mc26.1.jar"
+    },
+    {
+      "id": "entityculling",
+      "version": "1.10.5",
+      "name": "EntityCulling",
+      "source": "[实体渲染机制优化] entityculling-fabric-1.10.5-mc26.1.jar"
+    },
+    {
+      "id": "evs",
+      "version": "2.6.6",
+      "name": "Enchanted Vertical Slabs",
+      "environment": "*",
+      "source": "enchanted-vertical-slabs-2.6.6-fabric-mc26.1.1.jar"
+    },
+    {
+      "id": "evs",
+      "version": "2.6.6",
+      "name": "Enchanted Vertical Slabs",
+      "environment": "*",
+      "source": "enchanted-vertical-slabs-2.6.6-fabric-mc26.1.1.jar"
+    },
+    {
+      "id": "explorerscompass",
+      "version": "26.1-2.5.1-fabric",
+      "name": "Explorer\u0027s Compass",
+      "environment": "*",
+      "source": "[探险者指南针] ExplorersCompass-26.1-2.5.1-fabric.jar"
+    },
+    {
+      "id": "explorerscompass",
+      "version": "26.1-2.5.1-fabric",
+      "name": "Explorer\u0027s Compass",
+      "environment": "*",
+      "source": "[探险者指南针] ExplorersCompass-26.1-2.5.1-fabric.jar"
+    },
+    {
+      "id": "fabric-api",
+      "version": "0.155.2+26.1.2",
+      "name": "Fabric API",
+      "environment": "*",
+      "source": "fabric-api-0.155.2+26.1.2.jar"
+    },
+    {
+      "id": "fabric-api",
+      "version": "0.155.2+26.1.2",
+      "name": "Fabric API",
+      "environment": "*",
+      "source": "fabric-api-0.155.2+26.1.2.jar"
+    },
+    {
+      "id": "fabric-language-kotlin",
+      "version": "1.14.1+kotlin.2.4.20",
+      "name": "Fabric Language Kotlin",
+      "source": "fabric-language-kotlin-1.14.1+kotlin.2.4.20.jar"
+    },
+    {
+      "id": "fabric-language-kotlin",
+      "version": "1.14.1+kotlin.2.4.20",
+      "name": "Fabric Language Kotlin",
+      "source": "fabric-language-kotlin-1.14.1+kotlin.2.4.20.jar"
+    },
+    {
+      "id": "farmersdelight",
+      "version": "26.1-3.6.21+refabricated",
+      "name": "Farmer\u0027s Delight",
+      "environment": "*",
+      "source": "[农夫乐事：重织] FarmersDelight-26.1-3.6.21+refabricated.jar"
+    },
+    {
+      "id": "farmersdelight",
+      "version": "26.1-3.6.21+refabricated",
+      "name": "Farmer\u0027s Delight",
+      "environment": "*",
+      "source": "[农夫乐事：重织] FarmersDelight-26.1-3.6.21+refabricated.jar"
+    },
+    {
+      "id": "farmingforblockheads",
+      "version": "26.1.2.4",
+      "name": "Farming for Blockheads",
+      "environment": "*",
+      "source": "farmingforblockheads-fabric-26.1.2-26.1.2.4.jar"
+    },
+    {
+      "id": "farmingforblockheads",
+      "version": "26.1.2.4",
+      "name": "Farming for Blockheads",
+      "environment": "*",
+      "source": "farmingforblockheads-fabric-26.1.2-26.1.2.4.jar"
+    },
+    {
+      "id": "ferritecore",
+      "version": "9.0.0",
+      "name": "FerriteCore",
+      "environment": "*",
+      "source": "[铁氧体磁芯] ferritecore-9.0.0-fabric.jar"
+    },
+    {
+      "id": "ferritecore",
+      "version": "9.0.0",
+      "name": "FerriteCore",
+      "environment": "*",
+      "source": "[铁氧体磁芯] ferritecore-9.0.0-fabric.jar"
+    },
+    {
+      "id": "firststeps",
+      "version": "2.25",
+      "name": "First Steps",
+      "environment": "*",
+      "source": "first-steps-26x-2.25.jar"
+    },
+    {
+      "id": "firststeps",
+      "version": "2.25",
+      "name": "First Steps",
+      "environment": "*",
+      "source": "first-steps-26x-2.25.jar"
+    },
+    {
+      "id": "forgeconfigapiport",
+      "version": "26.1.5",
+      "name": "Forge Config API Port",
+      "environment": "*",
+      "source": "ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "forgeconfigapiport",
+      "version": "26.1.5",
+      "name": "Forge Config API Port",
+      "environment": "*",
+      "source": "ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "framework",
+      "version": "0.13.23",
+      "name": "Framework",
+      "environment": "*",
+      "source": "framework-fabric-26.1.2-0.13.23.jar"
+    },
+    {
+      "id": "framework",
+      "version": "0.13.23",
+      "name": "Framework",
+      "environment": "*",
+      "source": "framework-fabric-26.1.2-0.13.23.jar"
+    },
+    {
+      "id": "frozenlib",
+      "version": "2.4.4-mc26.1",
+      "name": "FrozenLib",
+      "environment": "*",
+      "source": "FrozenLib-2.4.4-mc26.1.jar"
+    },
+    {
+      "id": "frozenlib",
+      "version": "2.4.4-mc26.1",
+      "name": "FrozenLib",
+      "environment": "*",
+      "source": "FrozenLib-2.4.4-mc26.1.jar"
+    },
+    {
+      "id": "ftbchunks",
+      "version": "26.1.2.8",
+      "name": "FTB Chunks",
+      "source": "ftb-chunks-fabric-26.1.2.8.jar"
+    },
+    {
+      "id": "ftbchunks",
+      "version": "26.1.2.8",
+      "name": "FTB Chunks",
+      "source": "ftb-chunks-fabric-26.1.2.8.jar"
+    },
+    {
+      "id": "ftblibrary",
+      "version": "26.1.2.7",
+      "name": "FTB Library",
+      "environment": "*",
+      "source": "ftb-library-fabric-26.1.2.7.jar"
+    },
+    {
+      "id": "ftblibrary",
+      "version": "26.1.2.7",
+      "name": "FTB Library",
+      "environment": "*",
+      "source": "ftb-library-fabric-26.1.2.7.jar"
+    },
+    {
+      "id": "ftbteams",
+      "version": "26.1.2.4",
+      "name": "FTB Teams",
+      "source": "ftb-teams-fabric-26.1.2.4.jar"
+    },
+    {
+      "id": "ftbteams",
+      "version": "26.1.2.4",
+      "name": "FTB Teams",
+      "source": "ftb-teams-fabric-26.1.2.4.jar"
+    },
+    {
+      "id": "ftbultimine",
+      "version": "26.1.2.5",
+      "name": "FTB Ultimine",
+      "environment": "*",
+      "source": "[连锁破坏] ftb-ultimine-fabric-26.1.2.5.jar"
+    },
+    {
+      "id": "ftbultimine",
+      "version": "26.1.2.5",
+      "name": "FTB Ultimine",
+      "environment": "*",
+      "source": "[连锁破坏] ftb-ultimine-fabric-26.1.2.5.jar"
+    },
+    {
+      "id": "fusion",
+      "version": "1.3.15",
+      "name": "Fusion",
+      "environment": "*",
+      "source": "fusion-1.3.15-fabric-mc26.1.jar"
+    },
+    {
+      "id": "fusion",
+      "version": "1.3.15",
+      "name": "Fusion",
+      "environment": "*",
+      "source": "fusion-1.3.15-fabric-mc26.1.jar"
+    },
+    {
+      "id": "fzzy_config",
+      "version": "0.7.6+26.1",
+      "name": "Fzzy Config",
+      "environment": "*",
+      "source": "fzzy_config-0.7.6+26.1.jar"
+    },
+    {
+      "id": "fzzy_config",
+      "version": "0.7.6+26.1",
+      "name": "Fzzy Config",
+      "environment": "*",
+      "source": "fzzy_config-0.7.6+26.1.jar"
+    },
+    {
+      "id": "geckolib",
+      "version": "5.5.2",
+      "name": "GeckoLib 5",
+      "environment": "*",
+      "source": "geckolib-fabric-26.1.2-5.5.2.jar"
+    },
+    {
+      "id": "geckolib",
+      "version": "5.5.2",
+      "name": "GeckoLib 5",
+      "environment": "*",
+      "source": "geckolib-fabric-26.1.2-5.5.2.jar"
+    },
+    {
+      "id": "glitchcore",
+      "version": "26.1.2.0.2",
+      "name": "GlitchCore",
+      "environment": "*",
+      "source": "GlitchCore-fabric-26.1.2-26.1.2.0.2.jar"
+    },
+    {
+      "id": "glitchcore",
+      "version": "26.1.2.0.2",
+      "name": "GlitchCore",
+      "environment": "*",
+      "source": "GlitchCore-fabric-26.1.2-26.1.2.0.2.jar"
+    },
+    {
+      "id": "goblintraders",
+      "version": "1.12.0",
+      "name": "Goblin Traders",
+      "environment": "*",
+      "source": "[哥布林商人] goblintraders-fabric-26.1.2-1.12.0.jar"
+    },
+    {
+      "id": "goblintraders",
+      "version": "1.12.0",
+      "name": "Goblin Traders",
+      "environment": "*",
+      "source": "[哥布林商人] goblintraders-fabric-26.1.2-1.12.0.jar"
+    },
+    {
+      "id": "grindenchantments",
+      "version": "4.2.1+26.1.2",
+      "name": "Grind enchantments",
+      "environment": "*",
+      "source": "[砂轮增强] grind-enchantments-4.2.1+26.1.2.jar"
+    },
+    {
+      "id": "grindenchantments",
+      "version": "4.2.1+26.1.2",
+      "name": "Grind enchantments",
+      "environment": "*",
+      "source": "[砂轮增强] grind-enchantments-4.2.1+26.1.2.jar"
+    },
+    {
+      "id": "healingcampfire",
+      "version": "6.2",
+      "name": "Healing Campfire",
+      "environment": "*",
+      "source": "[治愈营火] healingcampfire-26.1.2-6.2.jar"
+    },
+    {
+      "id": "healingcampfire",
+      "version": "6.2",
+      "name": "Healing Campfire",
+      "environment": "*",
+      "source": "[治愈营火] healingcampfire-26.1.2-6.2.jar"
+    },
+    {
+      "id": "herbcraft",
+      "version": "1.1.4",
+      "name": "Herbcraft | 百草可食",
+      "environment": "*",
+      "source": "herbcraft-1.1.4.jar"
+    },
+    {
+      "id": "herbcraft",
+      "version": "1.1.4",
+      "name": "Herbcraft | 百草可食",
+      "environment": "*",
+      "source": "herbcraft-1.1.4.jar"
+    },
+    {
+      "id": "herbcraft_alchemy",
+      "version": "1.1.4",
+      "name": "Herbcraft: Alchemy | 百草可食：炼金分册",
+      "environment": "*",
+      "source": "herbcraft-alchemy-1.1.4.jar"
+    },
+    {
+      "id": "herbcraft_alchemy",
+      "version": "1.1.4",
+      "name": "Herbcraft: Alchemy | 百草可食：炼金分册",
+      "environment": "*",
+      "source": "herbcraft-alchemy-1.1.4.jar"
+    },
+    {
+      "id": "herbcraft_cuisine",
+      "version": "1.1.3",
+      "name": "Herbcraft: Cuisine | 百草可食：膳房分册",
+      "environment": "*",
+      "source": "herbcraft-cuisine-1.1.3.jar"
+    },
+    {
+      "id": "herbcraft_cuisine",
+      "version": "1.1.3",
+      "name": "Herbcraft: Cuisine | 百草可食：膳房分册",
+      "environment": "*",
+      "source": "herbcraft-cuisine-1.1.3.jar"
+    },
+    {
+      "id": "horseman",
+      "version": "1.7.4",
+      "name": "Horseman",
+      "environment": "*",
+      "source": "horseman-fabric-26.1.1-1.7.4.jar"
+    },
+    {
+      "id": "horseman",
+      "version": "1.7.4",
+      "name": "Horseman",
+      "environment": "*",
+      "source": "horseman-fabric-26.1.1-1.7.4.jar"
+    },
+    {
+      "id": "immersive_aircraft",
+      "version": "1.6.0+26.1.2",
+      "name": "Immersive Aircraft",
+      "environment": "*",
+      "source": "[沉浸式飞机] immersive_aircraft-fabric-1.6.0+26.1.2.jar"
+    },
+    {
+      "id": "immersive_aircraft",
+      "version": "1.6.0+26.1.2",
+      "name": "Immersive Aircraft",
+      "environment": "*",
+      "source": "[沉浸式飞机] immersive_aircraft-fabric-1.6.0+26.1.2.jar"
+    },
+    {
+      "id": "immersive_armors",
+      "version": "1.8.2+26.1.2",
+      "name": "Immersive Armors",
+      "environment": "*",
+      "source": "[沉浸式盔甲] immersive_armors-1.8.2+26.1.2-fabric.jar"
+    },
+    {
+      "id": "immersive_armors",
+      "version": "1.8.2+26.1.2",
+      "name": "Immersive Armors",
+      "environment": "*",
+      "source": "[沉浸式盔甲] immersive_armors-1.8.2+26.1.2-fabric.jar"
+    },
+    {
+      "id": "immersive_melodies",
+      "version": "1.2.0",
+      "name": "Immersive Melodies",
+      "environment": "*",
+      "source": "immersive_melodies-1.2.0.jar"
+    },
+    {
+      "id": "immersive_melodies",
+      "version": "1.2.0",
+      "name": "Immersive Melodies",
+      "environment": "*",
+      "source": "immersive_melodies-1.2.0.jar"
+    },
+    {
+      "id": "immersive_optimization",
+      "version": "0.2.0",
+      "name": "Immersive Optimization",
+      "environment": "*",
+      "source": "immersive_optimization-fabric-26.1.2-0.2.0.jar"
+    },
+    {
+      "id": "immersive_optimization",
+      "version": "0.2.0",
+      "name": "Immersive Optimization",
+      "environment": "*",
+      "source": "immersive_optimization-fabric-26.1.2-0.2.0.jar"
+    },
+    {
+      "id": "immersive_paintings",
+      "version": "0.7.8",
+      "name": "Immersive Paintings",
+      "environment": "*",
+      "source": "[沉浸画框] immersive_paintings-fabric-26.1.2-0.7.8.jar"
+    },
+    {
+      "id": "immersive_paintings",
+      "version": "0.7.8",
+      "name": "Immersive Paintings",
+      "environment": "*",
+      "source": "[沉浸画框] immersive_paintings-fabric-26.1.2-0.7.8.jar"
+    },
+    {
+      "id": "incendium",
+      "version": "5.4.12",
+      "name": "Incendium",
+      "environment": "*",
+      "source": "Incendium_26.1_v5.4.12.jar"
+    },
+    {
+      "id": "incendium",
+      "version": "5.4.12",
+      "name": "Incendium",
+      "environment": "*",
+      "source": "Incendium_26.1_v5.4.12.jar"
+    },
+    {
+      "id": "incendium_translation_fix",
+      "version": "1.0.6",
+      "name": "Incendium Translation Fix",
+      "environment": "*",
+      "source": "incendium_translation_fix_26.1.x_1.0.6.1.jar"
+    },
+    {
+      "id": "incendium_translation_fix",
+      "version": "1.0.6",
+      "name": "Incendium Translation Fix",
+      "environment": "*",
+      "source": "incendium_translation_fix_26.1.x_1.0.6.1.jar"
+    },
+    {
+      "id": "infinitetrading",
+      "version": "5.0",
+      "name": "Infinite Trading",
+      "environment": "*",
+      "source": "[无限交易] infinitetrading-26.1.2-5.0.jar"
+    },
+    {
+      "id": "infinitetrading",
+      "version": "5.0",
+      "name": "Infinite Trading",
+      "environment": "*",
+      "source": "[无限交易] infinitetrading-26.1.2-5.0.jar"
+    },
+    {
+      "id": "infinity-cave",
+      "version": "0.9-zh_cn",
+      "name": "无限洞穴（Infinity Cave）[汉化版]",
+      "environment": "*",
+      "source": "[无限洞穴汉化版] infinity-cave-0.9-fabric.jar"
+    },
+    {
+      "id": "infinity-cave",
+      "version": "0.9-zh_cn",
+      "name": "无限洞穴（Infinity Cave）[汉化版]",
+      "environment": "*",
+      "source": "[无限洞穴汉化版] infinity-cave-0.9-fabric.jar"
+    },
+    {
+      "id": "ironchest",
+      "version": "2.0.6",
+      "name": "Iron Chests",
+      "environment": "*",
+      "source": "[更多箱子] IronChests-2.0.6.jar"
+    },
+    {
+      "id": "ironchest",
+      "version": "2.0.6",
+      "name": "Iron Chests",
+      "environment": "*",
+      "source": "[更多箱子] IronChests-2.0.6.jar"
+    },
+    {
+      "id": "ironfurnaces",
+      "version": "1.2.0",
+      "name": "Iron Furnaces",
+      "environment": "*",
+      "source": "ironfurnacesfabric-26.1-1.2.0.jar"
+    },
+    {
+      "id": "ironfurnaces",
+      "version": "1.2.0",
+      "name": "Iron Furnaces",
+      "environment": "*",
+      "source": "ironfurnacesfabric-26.1-1.2.0.jar"
+    },
+    {
+      "id": "jade",
+      "version": "26.1.9+fabric",
+      "name": "Jade",
+      "source": "[玉 --] Jade-mc26.1-Fabric-26.1.9.jar"
+    },
+    {
+      "id": "jade",
+      "version": "26.1.9+fabric",
+      "name": "Jade",
+      "source": "[玉 --] Jade-mc26.1-Fabric-26.1.9.jar"
+    },
+    {
+      "id": "jauml",
+      "version": "2.1.1",
+      "name": "Jauml",
+      "environment": "*",
+      "source": "jauml-fabric-26.1.2-2.1.1.jar"
+    },
+    {
+      "id": "jauml",
+      "version": "2.1.1",
+      "name": "Jauml",
+      "environment": "*",
+      "source": "jauml-fabric-26.1.2-2.1.1.jar"
+    },
+    {
+      "id": "jei",
+      "version": "29.36.0.96",
+      "name": "Just Enough Items",
+      "environment": "*",
+      "source": "[JEI物品管理器] jei-26.1.2-fabric-29.36.0.96.jar"
+    },
+    {
+      "id": "jei",
+      "version": "29.36.0.96",
+      "name": "Just Enough Items",
+      "environment": "*",
+      "source": "[JEI物品管理器] jei-26.1.2-fabric-29.36.0.96.jar"
+    },
+    {
+      "id": "just_sink",
+      "version": "1.2.0",
+      "name": "JustSink",
+      "environment": "*",
+      "source": "just_sink-fabric-1.2.0-26.1.2.jar"
+    },
+    {
+      "id": "just_sink",
+      "version": "1.2.0",
+      "name": "JustSink",
+      "environment": "*",
+      "source": "just_sink-fabric-1.2.0-26.1.2.jar"
+    },
+    {
+      "id": "justarod",
+      "version": "1.5.0",
+      "name": "JustARod",
+      "environment": "*",
+      "source": "JustARod-fabric-1.5.0.jar"
+    },
+    {
+      "id": "justarod",
+      "version": "1.5.0",
+      "name": "JustARod",
+      "environment": "*",
+      "source": "JustARod-fabric-1.5.0.jar"
+    },
+    {
+      "id": "kaleidoscope_chinesefood",
+      "version": "1.1.10-fabric+mc26.1.2",
+      "name": "Kaleidoscope ChineseFood",
+      "environment": "*",
+      "source": "kaleidoscope_chinesefood-1.1.10-fabric+mc26.1.2-fix.jar"
+    },
+    {
+      "id": "kaleidoscope_chinesefood",
+      "version": "1.1.10-fabric+mc26.1.2",
+      "name": "Kaleidoscope ChineseFood",
+      "environment": "*",
+      "source": "kaleidoscope_chinesefood-1.1.10-fabric+mc26.1.2-fix.jar"
+    },
+    {
+      "id": "kaleidoscope_cookery",
+      "version": "1.4.1.5-fabric+mc26.1.2",
+      "name": "Kaleidoscope Cookery Refabricated",
+      "environment": "*",
+      "source": "[森罗物语厨房：重织] kaleidoscope_cookery-1.4.1.5-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_cookery",
+      "version": "1.4.1.5-fabric+mc26.1.2",
+      "name": "Kaleidoscope Cookery Refabricated",
+      "environment": "*",
+      "source": "[森罗物语厨房：重织] kaleidoscope_cookery-1.4.1.5-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_end",
+      "version": "1.0.11-fabric+mc26.1.2",
+      "name": "Kaleidoscope End Refabricated",
+      "environment": "*",
+      "source": "kaleidoscope_end-1.0.11-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_end",
+      "version": "1.0.11-fabric+mc26.1.2",
+      "name": "Kaleidoscope End Refabricated",
+      "environment": "*",
+      "source": "kaleidoscope_end-1.0.11-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_hodgepodge",
+      "version": "1.0.5-fabric+mc26.1.2",
+      "name": "Kaleidoscope Hodgepodge",
+      "environment": "*",
+      "source": "kaleidoscope_hodgepodge-1.0.5-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_hodgepodge",
+      "version": "1.0.5-fabric+mc26.1.2",
+      "name": "Kaleidoscope Hodgepodge",
+      "environment": "*",
+      "source": "kaleidoscope_hodgepodge-1.0.5-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_nether",
+      "version": "1.1.9-fabric+mc26.1.2",
+      "name": "Kaleidoscope Nether Refabricated",
+      "environment": "*",
+      "source": "kaleidoscope_nether-1.1.9-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_nether",
+      "version": "1.1.9-fabric+mc26.1.2",
+      "name": "Kaleidoscope Nether Refabricated",
+      "environment": "*",
+      "source": "kaleidoscope_nether-1.1.9-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_tavern",
+      "version": "1.2.0.6-fabric+mc26.1.2",
+      "name": "Kaleidoscope Tavern Refabricated",
+      "environment": "*",
+      "source": "kaleidoscope_tavern-1.2.0.6-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "kaleidoscope_tavern",
+      "version": "1.2.0.6-fabric+mc26.1.2",
+      "name": "Kaleidoscope Tavern Refabricated",
+      "environment": "*",
+      "source": "kaleidoscope_tavern-1.2.0.6-fabric+mc26.1.2.jar"
+    },
+    {
+      "id": "khazodacore",
+      "version": "1.0.3+26.1",
+      "name": "KhazodaCore",
+      "environment": "*",
+      "source": "khazodacore-fabric-1.0.3+26.1.jar"
+    },
+    {
+      "id": "khazodacore",
+      "version": "1.0.3+26.1",
+      "name": "KhazodaCore",
+      "environment": "*",
+      "source": "khazodacore-fabric-1.0.3+26.1.jar"
+    },
+    {
+      "id": "lambdynlights",
+      "version": "4.11.2+26.1.2",
+      "name": "LambDynamicLights",
+      "environment": "client",
+      "source": "[Lambd的动态光源] lambdynamiclights-4.11.2+26.1.2.jar"
+    },
+    {
+      "id": "lambdynlights",
+      "version": "4.11.2+26.1.2",
+      "name": "LambDynamicLights",
+      "environment": "client",
+      "source": "[Lambd的动态光源] lambdynamiclights-4.11.2+26.1.2.jar"
+    },
+    {
+      "id": "laowu_meme",
+      "version": "2.0.0",
+      "name": "laowu meme",
+      "environment": "*",
+      "source": "laowu_meme-2.0.0+26.1.2[fabric].jar"
+    },
+    {
+      "id": "laowu_meme",
+      "version": "2.0.0",
+      "name": "laowu meme",
+      "environment": "*",
+      "source": "laowu_meme-2.0.0+26.1.2[fabric].jar"
+    },
+    {
+      "id": "leavesbegone",
+      "version": "26.1.0",
+      "name": "Leaves Be Gone",
+      "environment": "*",
+      "source": "LeavesBeGone-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "leavesbegone",
+      "version": "26.1.0",
+      "name": "Leaves Be Gone",
+      "environment": "*",
+      "source": "LeavesBeGone-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "lithium",
+      "version": "0.24.7+mc26.1.2",
+      "name": "Lithium",
+      "environment": "*",
+      "source": "[锂] lithium-fabric-0.24.7+mc26.1.2.jar"
+    },
+    {
+      "id": "lithium",
+      "version": "0.24.7+mc26.1.2",
+      "name": "Lithium",
+      "environment": "*",
+      "source": "[锂] lithium-fabric-0.24.7+mc26.1.2.jar"
+    },
+    {
+      "id": "lithostitched",
+      "version": "1.8.0+beta6",
+      "name": "Lithostitched",
+      "environment": "*",
+      "source": "lithostitched-1.8.0+beta6-fabric-26.1.jar"
+    },
+    {
+      "id": "lithostitched",
+      "version": "1.8.0+beta6",
+      "name": "Lithostitched",
+      "environment": "*",
+      "source": "lithostitched-1.8.0+beta6-fabric-26.1.jar"
+    },
+    {
+      "id": "lolmcv",
+      "version": "1.5.14",
+      "name": "More Chest Variants",
+      "environment": "*",
+      "source": "more-chest-variants-1.5.14+26.1.1-fabric.jar"
+    },
+    {
+      "id": "lolmcv",
+      "version": "1.5.14",
+      "name": "More Chest Variants",
+      "environment": "*",
+      "source": "more-chest-variants-1.5.14+26.1.1-fabric.jar"
+    },
+    {
+      "id": "magnethopper",
+      "version": "0.1.2",
+      "name": "Magnet Hopper",
+      "environment": "*",
+      "source": "magnethopper-fabric-0.1.2.jar"
+    },
+    {
+      "id": "magnethopper",
+      "version": "0.1.2",
+      "name": "Magnet Hopper",
+      "environment": "*",
+      "source": "magnethopper-fabric-0.1.2.jar"
+    },
+    {
+      "id": "magnumtorch",
+      "version": "26.1.0",
+      "name": "Magnum Torch",
+      "environment": "*",
+      "source": "[卓越火炬] MagnumTorch-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "magnumtorch",
+      "version": "26.1.0",
+      "name": "Magnum Torch",
+      "environment": "*",
+      "source": "[卓越火炬] MagnumTorch-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "mbs",
+      "version": "1.0.10",
+      "name": "MoogsBountifulStructures",
+      "environment": "*",
+      "source": "MoogsBountifulStructures-1.21-1.0.10.jar"
+    },
+    {
+      "id": "mbs",
+      "version": "1.0.10",
+      "name": "MoogsBountifulStructures",
+      "environment": "*",
+      "source": "MoogsBountifulStructures-1.21-1.0.10.jar"
+    },
+    {
+      "id": "mcreexport",
+      "version": "1.0.0",
+      "name": "MC Registry Exporter",
+      "environment": "*",
+      "source": "mcreexport-1.0.0.jar"
+    },
+    {
+      "id": "mcreexport",
+      "version": "1.0.0",
+      "name": "MC Registry Exporter",
+      "environment": "*",
+      "source": "mcreexport-1.0.0.jar"
+    },
+    {
+      "id": "mcwbridges",
+      "version": "3.1.2",
+      "name": "Macaw\u0027s Bridges",
+      "environment": "*",
+      "source": "[Macaw的桥梁] mcw-bridges-3.1.2-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwbridges",
+      "version": "3.1.2",
+      "name": "Macaw\u0027s Bridges",
+      "environment": "*",
+      "source": "[Macaw的桥梁] mcw-bridges-3.1.2-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwdoors",
+      "version": "1.1.5",
+      "name": "Macaw\u0027s Doors",
+      "environment": "*",
+      "source": "mcw-doors-1.1.5-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwdoors",
+      "version": "1.1.5",
+      "name": "Macaw\u0027s Doors",
+      "environment": "*",
+      "source": "mcw-doors-1.1.5-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwstairs",
+      "version": "1.0.2",
+      "name": "Macaw\u0027s Stairs and Balconies",
+      "environment": "*",
+      "source": "[Macaw的楼梯与露台] mcw-stairs-1.0.2-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwstairs",
+      "version": "1.0.2",
+      "name": "Macaw\u0027s Stairs and Balconies",
+      "environment": "*",
+      "source": "[Macaw的楼梯与露台] mcw-stairs-1.0.2-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwwindows",
+      "version": "2.4.2",
+      "name": "Macaw\u0027s Windows",
+      "environment": "*",
+      "source": "mcw-windows-2.4.2-mc26.1fabric.jar"
+    },
+    {
+      "id": "mcwwindows",
+      "version": "2.4.2",
+      "name": "Macaw\u0027s Windows",
+      "environment": "*",
+      "source": "mcw-windows-2.4.2-mc26.1fabric.jar"
+    },
+    {
+      "id": "metalbarrels",
+      "version": "0",
+      "name": "MetalBarrels",
+      "environment": "*",
+      "source": "[金属储物桶] metalbarrels-fabric-26.1.2-0.jar"
+    },
+    {
+      "id": "metalbarrels",
+      "version": "0",
+      "name": "MetalBarrels",
+      "environment": "*",
+      "source": "[金属储物桶] metalbarrels-fabric-26.1.2-0.jar"
+    },
+    {
+      "id": "metalbundles",
+      "version": "26.1.3",
+      "name": "Metal Bundles",
+      "environment": "*",
+      "source": "MetalBundles-v26.1.3-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "metalbundles",
+      "version": "26.1.3",
+      "name": "Metal Bundles",
+      "environment": "*",
+      "source": "MetalBundles-v26.1.3-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "midnightlib",
+      "version": "1.9.3",
+      "name": "MidnightLib",
+      "environment": "*",
+      "source": "midnightlib-fabric-1.9.3+26.1.jar"
+    },
+    {
+      "id": "midnightlib",
+      "version": "1.9.3",
+      "name": "MidnightLib",
+      "environment": "*",
+      "source": "midnightlib-fabric-1.9.3+26.1.jar"
+    },
+    {
+      "id": "minecraft",
+      "version": "26.1.2",
+      "name": "Minecraft",
+      "source": "client.jar",
+      "builtin": true
+    },
+    {
+      "id": "minecraft",
+      "version": "26.1.2",
+      "name": "Minecraft",
+      "source": "server-26.1.2.jar",
+      "builtin": true
+    },
+    {
+      "id": "minecraftbluearchivehalo",
+      "version": "1.2.1",
+      "name": "Blue Archive Halos - Pyroxene",
+      "environment": "*",
+      "source": "minecraftbluearchivehalo-fabric-26.1-1.2.1.jar"
+    },
+    {
+      "id": "minecraftbluearchivehalo",
+      "version": "1.2.1",
+      "name": "Blue Archive Halos - Pyroxene",
+      "environment": "*",
+      "source": "minecraftbluearchivehalo-fabric-26.1-1.2.1.jar"
+    },
+    {
+      "id": "modmenu",
+      "version": "18.0.0",
+      "name": "Mod Menu",
+      "environment": "client",
+      "source": "[模组菜单] modmenu-18.0.0.jar"
+    },
+    {
+      "id": "modmenu",
+      "version": "18.0.0",
+      "name": "Mod Menu",
+      "environment": "client",
+      "source": "[模组菜单] modmenu-18.0.0.jar"
+    },
+    {
+      "id": "moogs_structures",
+      "version": "3.2.0+fabric",
+      "name": "Moog\u0027s Structure Lib",
+      "environment": "*",
+      "source": "MoogsStructureLib-fabric-26.1.2-3.2.0.jar"
+    },
+    {
+      "id": "moogs_structures",
+      "version": "3.2.0+fabric",
+      "name": "Moog\u0027s Structure Lib",
+      "environment": "*",
+      "source": "MoogsStructureLib-fabric-26.1.2-3.2.0.jar"
+    },
+    {
+      "id": "more_barrel_variants",
+      "version": "2.0.5",
+      "name": "More Barrel Variants",
+      "environment": "*",
+      "source": "MoreBarrelVariants-2.0.5+26.1(2)-Fabric.jar"
+    },
+    {
+      "id": "more_barrel_variants",
+      "version": "2.0.5",
+      "name": "More Barrel Variants",
+      "environment": "*",
+      "source": "MoreBarrelVariants-2.0.5+26.1(2)-Fabric.jar"
+    },
+    {
+      "id": "moredelight",
+      "version": "26.05.26-26.1-fabric",
+      "name": "More Delight",
+      "environment": "*",
+      "source": "[多趣乐事] moredelight-26.05.26-26.1-fabric.jar"
+    },
+    {
+      "id": "moredelight",
+      "version": "26.05.26-26.1-fabric",
+      "name": "More Delight",
+      "environment": "*",
+      "source": "[多趣乐事] moredelight-26.05.26-26.1-fabric.jar"
+    },
+    {
+      "id": "mr_dungeons_andtaverns",
+      "version": "5.2.0",
+      "name": "Dungeons and Taverns",
+      "environment": "*",
+      "source": "[地下城与酒馆] dungeons-and-taverns-5.2.0 [Fabric].jar"
+    },
+    {
+      "id": "mr_dungeons_andtaverns",
+      "version": "5.2.0",
+      "name": "Dungeons and Taverns",
+      "environment": "*",
+      "source": "[地下城与酒馆] dungeons-and-taverns-5.2.0 [Fabric].jar"
+    },
+    {
+      "id": "mr_flight_enchantment",
+      "version": "1.0.0",
+      "name": "Flight Enchantment",
+      "environment": "*",
+      "source": "flight-enchantment-1.0.0.jar"
+    },
+    {
+      "id": "mr_flight_enchantment",
+      "version": "1.0.0",
+      "name": "Flight Enchantment",
+      "environment": "*",
+      "source": "flight-enchantment-1.0.0.jar"
+    },
+    {
+      "id": "mr_grim_kingdomsloststructuresruins",
+      "version": "2.0.3",
+      "name": "Grim kingdoms: structures \u0026 ruins",
+      "environment": "*",
+      "source": "grim-kingdoms-lost-structures-ruins-2.0.3.jar"
+    },
+    {
+      "id": "mr_grim_kingdomsloststructuresruins",
+      "version": "2.0.3",
+      "name": "Grim kingdoms: structures \u0026 ruins",
+      "environment": "*",
+      "source": "grim-kingdoms-lost-structures-ruins-2.0.3.jar"
+    },
+    {
+      "id": "mr_grim_kingdomsloststructuresruinsvanillaedition",
+      "version": "2.0.0",
+      "name": "Grim kingdoms: Vanilla Edition",
+      "environment": "*",
+      "source": "Grim kingdoms Vanilla (1.21+26+).jar"
+    },
+    {
+      "id": "mr_grim_kingdomsloststructuresruinsvanillaedition",
+      "version": "2.0.0",
+      "name": "Grim kingdoms: Vanilla Edition",
+      "environment": "*",
+      "source": "Grim kingdoms Vanilla (1.21+26+).jar"
+    },
+    {
+      "id": "mr_trek",
+      "version": "1-B0.6.2",
+      "name": "Trek",
+      "environment": "*",
+      "source": "trek-B0.6.2.jar"
+    },
+    {
+      "id": "mr_trek",
+      "version": "1-B0.6.2",
+      "name": "Trek",
+      "environment": "*",
+      "source": "trek-B0.6.2.jar"
+    },
+    {
+      "id": "mr_trinkets_elytrasupport",
+      "version": "1.0.0",
+      "name": "Trinkets Elytra Support",
+      "environment": "*",
+      "source": "trinkets-elytra-support-1.0.0.jar"
+    },
+    {
+      "id": "mr_trinkets_elytrasupport",
+      "version": "1.0.0",
+      "name": "Trinkets Elytra Support",
+      "environment": "*",
+      "source": "trinkets-elytra-support-1.0.0.jar"
+    },
+    {
+      "id": "mr_trinkets_lanternsupport",
+      "version": "1.0.0",
+      "name": "Trinkets Lantern Support",
+      "environment": "*",
+      "source": "trinkets-lantern-support-1.0.0.jar"
+    },
+    {
+      "id": "mr_trinkets_lanternsupport",
+      "version": "1.0.0",
+      "name": "Trinkets Lantern Support",
+      "environment": "*",
+      "source": "trinkets-lantern-support-1.0.0.jar"
+    },
+    {
+      "id": "mr_trinkets_totemsupport",
+      "version": "1.0.0",
+      "name": "Trinkets Totem Support",
+      "environment": "*",
+      "source": "trinkets-totem-support-1.0.0.jar"
+    },
+    {
+      "id": "mr_trinkets_totemsupport",
+      "version": "1.0.0",
+      "name": "Trinkets Totem Support",
+      "environment": "*",
+      "source": "trinkets-totem-support-1.0.0.jar"
+    },
+    {
+      "id": "mr_vanilla_plusdatapack",
+      "version": "24.1",
+      "name": "Vanilla+",
+      "environment": "*",
+      "source": "vanilla-plus-data-pack-24.1.jar"
+    },
+    {
+      "id": "mr_vanilla_plusdatapack",
+      "version": "24.1",
+      "name": "Vanilla+",
+      "environment": "*",
+      "source": "vanilla-plus-data-pack-24.1.jar"
+    },
+    {
+      "id": "mtr",
+      "version": "2.0.2",
+      "name": "MoogsTemplesReimagined",
+      "environment": "*",
+      "source": "MoogsTemplesReimagined-universal-1.21-2.0.2.jar"
+    },
+    {
+      "id": "mtr",
+      "version": "2.0.2",
+      "name": "MoogsTemplesReimagined",
+      "environment": "*",
+      "source": "MoogsTemplesReimagined-universal-1.21-2.0.2.jar"
+    },
+    {
+      "id": "muchmoredungeons",
+      "version": "1.2.0",
+      "name": "Much More Dungeons",
+      "environment": "*",
+      "source": "muchmoredungeons-fabric-26.1.2-1.2.0.jar"
+    },
+    {
+      "id": "muchmoredungeons",
+      "version": "1.2.0",
+      "name": "Much More Dungeons",
+      "environment": "*",
+      "source": "muchmoredungeons-fabric-26.1.2-1.2.0.jar"
+    },
+    {
+      "id": "mutantmonsters",
+      "version": "26.1.3",
+      "name": "Mutant Monsters",
+      "environment": "*",
+      "source": "MutantMonsters-v26.1.3-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "mutantmonsters",
+      "version": "26.1.3",
+      "name": "Mutant Monsters",
+      "environment": "*",
+      "source": "MutantMonsters-v26.1.3-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "mvs",
+      "version": "5.1.1",
+      "name": "MoogsVoyagerStructures",
+      "environment": "*",
+      "source": "MoogsVoyagerStructures-universal-1.21-5.1.1.jar"
+    },
+    {
+      "id": "mvs",
+      "version": "5.1.1",
+      "name": "MoogsVoyagerStructures",
+      "environment": "*",
+      "source": "MoogsVoyagerStructures-universal-1.21-5.1.1.jar"
+    },
+    {
+      "id": "naturescompass",
+      "version": "26.1-2.5.1-fabric",
+      "name": "Nature\u0027s Compass",
+      "environment": "*",
+      "source": "[自然罗盘／生物群系指南针] NaturesCompass-26.1-2.5.1-fabric.jar"
+    },
+    {
+      "id": "naturescompass",
+      "version": "26.1-2.5.1-fabric",
+      "name": "Nature\u0027s Compass",
+      "environment": "*",
+      "source": "[自然罗盘／生物群系指南针] NaturesCompass-26.1-2.5.1-fabric.jar"
+    },
+    {
+      "id": "netherportalfix",
+      "version": "26.1.0.1",
+      "name": "NetherPortalFix",
+      "environment": "*",
+      "source": "[下界传送门修正] netherportalfix-fabric-26.1-26.1.0.1.jar"
+    },
+    {
+      "id": "netherportalfix",
+      "version": "26.1.0.1",
+      "name": "NetherPortalFix",
+      "environment": "*",
+      "source": "[下界传送门修正] netherportalfix-fabric-26.1-26.1.0.1.jar"
+    },
+    {
+      "id": "netmusic",
+      "version": "1.5.2-fabric+mc26.1",
+      "name": "Net Music Mod",
+      "environment": "*",
+      "source": "[网络音乐机] netmusic-1.5.2-fabric+mc26.1.jar"
+    },
+    {
+      "id": "netmusic",
+      "version": "1.5.2-fabric+mc26.1",
+      "name": "Net Music Mod",
+      "environment": "*",
+      "source": "[网络音乐机] netmusic-1.5.2-fabric+mc26.1.jar"
+    },
+    {
+      "id": "no_creeper_griefing",
+      "version": "1.3.0",
+      "name": "No creeper griefing",
+      "environment": "*",
+      "source": "No creeper griefing-1.3.0-all-mc26.1.2.jar"
+    },
+    {
+      "id": "no_creeper_griefing",
+      "version": "1.3.0",
+      "name": "No creeper griefing",
+      "environment": "*",
+      "source": "No creeper griefing-1.3.0-all-mc26.1.2.jar"
+    },
+    {
+      "id": "notenoughcrashes",
+      "version": "4.4.9+26.1.2",
+      "name": "Not Enough Crashes",
+      "source": "[崩溃优化] notenoughcrashes-fabric-4.4.9+26.1.2.jar"
+    },
+    {
+      "id": "notenoughcrashes",
+      "version": "4.4.9+26.1.2",
+      "name": "Not Enough Crashes",
+      "source": "[崩溃优化] notenoughcrashes-fabric-4.4.9+26.1.2.jar"
+    },
+    {
+      "id": "opentogether",
+      "version": "26.1.1",
+      "name": "Open Together",
+      "environment": "*",
+      "source": "OpenTogether-v26.1.1-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "opentogether",
+      "version": "26.1.1",
+      "name": "Open Together",
+      "environment": "*",
+      "source": "OpenTogether-v26.1.1-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "patpat",
+      "version": "1.3.1+26.1+fabric",
+      "name": "PatPat",
+      "environment": "*",
+      "source": "PatPat-1.3.1+26.1+fabric.jar"
+    },
+    {
+      "id": "patpat",
+      "version": "1.3.1+26.1+fabric",
+      "name": "PatPat",
+      "environment": "*",
+      "source": "PatPat-1.3.1+26.1+fabric.jar"
+    },
+    {
+      "id": "permanentsponges",
+      "version": "26.1.0",
+      "name": "Permanent Sponges",
+      "environment": "*",
+      "source": "PermanentSponges-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "permanentsponges",
+      "version": "26.1.0",
+      "name": "Permanent Sponges",
+      "environment": "*",
+      "source": "PermanentSponges-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "pillagers_gun",
+      "version": "3.2.2",
+      "name": "Pillager\u0027s Gun",
+      "environment": "*",
+      "source": "pillagers_gun-3.2.2 Fabric 26.1.2.jar"
+    },
+    {
+      "id": "pillagers_gun",
+      "version": "3.2.2",
+      "name": "Pillager\u0027s Gun",
+      "environment": "*",
+      "source": "pillagers_gun-3.2.2 Fabric 26.1.2.jar"
+    },
+    {
+      "id": "placeholder-api",
+      "version": "3.0.0+26.1",
+      "name": "Placeholder API",
+      "environment": "*",
+      "source": "[文本占位符 API] placeholder-api-3.0.0+26.1.jar"
+    },
+    {
+      "id": "placeholder-api",
+      "version": "3.0.0+26.1",
+      "name": "Placeholder API",
+      "environment": "*",
+      "source": "[文本占位符 API] placeholder-api-3.0.0+26.1.jar"
+    },
+    {
+      "id": "player_animation_library",
+      "version": "1.2.6+mc.26.1",
+      "name": "Player Animation Library",
+      "environment": "*",
+      "source": "PlayerAnimationLibMerged-1.2.6+mc.26.1.jar"
+    },
+    {
+      "id": "player_animation_library",
+      "version": "1.2.6+mc.26.1",
+      "name": "Player Animation Library",
+      "environment": "*",
+      "source": "PlayerAnimationLibMerged-1.2.6+mc.26.1.jar"
+    },
+    {
+      "id": "plushables",
+      "version": "2.6.1+26.1",
+      "name": "Plushables",
+      "environment": "*",
+      "source": "plushables-fabric-2.6.1+26.1.jar"
+    },
+    {
+      "id": "plushables",
+      "version": "2.6.1+26.1",
+      "name": "Plushables",
+      "environment": "*",
+      "source": "plushables-fabric-2.6.1+26.1.jar"
+    },
+    {
+      "id": "polymorph_plus",
+      "version": "1.3.1+26.1.2",
+      "name": "Polymorph+",
+      "environment": "*",
+      "source": "polymorph_plus-fabric-1.3.1+26.1.2.jar"
+    },
+    {
+      "id": "polymorph_plus",
+      "version": "1.3.1+26.1.2",
+      "name": "Polymorph+",
+      "environment": "*",
+      "source": "polymorph_plus-fabric-1.3.1+26.1.2.jar"
+    },
+    {
+      "id": "portable_villager",
+      "version": "26.1.2",
+      "name": "Portable Villager",
+      "environment": "*",
+      "source": "portable_villager-26.1.2-fabric.jar"
+    },
+    {
+      "id": "portable_villager",
+      "version": "26.1.2",
+      "name": "Portable Villager",
+      "environment": "*",
+      "source": "portable_villager-26.1.2-fabric.jar"
+    },
+    {
+      "id": "portablehole",
+      "version": "26.1.0",
+      "name": "Portable Hole",
+      "environment": "*",
+      "source": "PortableHole-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "portablehole",
+      "version": "26.1.0",
+      "name": "Portable Hole",
+      "environment": "*",
+      "source": "PortableHole-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "prickle",
+      "version": "26.1.2.6",
+      "name": "PrickleMC",
+      "environment": "*",
+      "source": "PrickleMC-fabric-MC26.1.2-26.1.2.6.jar"
+    },
+    {
+      "id": "prickle",
+      "version": "26.1.2.6",
+      "name": "PrickleMC",
+      "environment": "*",
+      "source": "PrickleMC-fabric-MC26.1.2-26.1.2.6.jar"
+    },
+    {
+      "id": "puzzleslib",
+      "version": "26.1.14",
+      "name": "Puzzles Lib",
+      "environment": "*",
+      "source": "PuzzlesLib-v26.1.14-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "puzzleslib",
+      "version": "26.1.14",
+      "name": "Puzzles Lib",
+      "environment": "*",
+      "source": "PuzzlesLib-v26.1.14-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "quad",
+      "version": "1.2.17",
+      "name": "Quad",
+      "environment": "*",
+      "source": "quad-1.2.17+26.2-fabric.jar"
+    },
+    {
+      "id": "quad",
+      "version": "1.2.17",
+      "name": "Quad",
+      "environment": "*",
+      "source": "quad-1.2.17+26.2-fabric.jar"
+    },
+    {
+      "id": "quickcure",
+      "version": "1.1.0",
+      "name": "QuickCure",
+      "environment": "*",
+      "source": "QuickCure-1.1.0.jar"
+    },
+    {
+      "id": "quickcure",
+      "version": "1.1.0",
+      "name": "QuickCure",
+      "environment": "*",
+      "source": "QuickCure-1.1.0.jar"
+    },
+    {
+      "id": "repurposed_structures",
+      "version": "7.7.4+26.1-fabric",
+      "name": "Repurposed Structures",
+      "environment": "*",
+      "source": "[结构变体] repurposed_structures-7.7.4+26.1-fabric.jar"
+    },
+    {
+      "id": "repurposed_structures",
+      "version": "7.7.4+26.1-fabric",
+      "name": "Repurposed Structures",
+      "environment": "*",
+      "source": "[结构变体] repurposed_structures-7.7.4+26.1-fabric.jar"
+    },
+    {
+      "id": "resettable_trial_chambers",
+      "version": "1.0.4",
+      "name": "Resettable Trial Vaults and Spawners",
+      "environment": "*",
+      "source": "resettable_trial_chambers-1.0.4-fabric-26.x.jar"
+    },
+    {
+      "id": "resettable_trial_chambers",
+      "version": "1.0.4",
+      "name": "Resettable Trial Vaults and Spawners",
+      "environment": "*",
+      "source": "resettable_trial_chambers-1.0.4-fabric-26.x.jar"
+    },
+    {
+      "id": "resourcefullib",
+      "version": "4.0.1",
+      "name": "Resourceful Lib",
+      "environment": "*",
+      "source": "ResourcefulLib-4.0.1.jar"
+    },
+    {
+      "id": "resourcefullib",
+      "version": "4.0.1",
+      "name": "Resourceful Lib",
+      "environment": "*",
+      "source": "ResourcefulLib-4.0.1.jar"
+    },
+    {
+      "id": "respawnable_pets",
+      "version": "26.1-r2",
+      "name": "Respawnable Pets",
+      "environment": "*",
+      "source": "[宠物可重生] respawnable-pets-fabric-26.1-r2.jar"
+    },
+    {
+      "id": "respawnable_pets",
+      "version": "26.1-r2",
+      "name": "Respawnable Pets",
+      "environment": "*",
+      "source": "[宠物可重生] respawnable-pets-fabric-26.1-r2.jar"
+    },
+    {
+      "id": "roomfortwo",
+      "version": "0.3.0",
+      "name": "Room For Two",
+      "environment": "*",
+      "source": "roomfortwo-fabric-26.1.2-0.3.0.jar"
+    },
+    {
+      "id": "roomfortwo",
+      "version": "0.3.0",
+      "name": "Room For Two",
+      "environment": "*",
+      "source": "roomfortwo-fabric-26.1.2-0.3.0.jar"
+    },
+    {
+      "id": "rottenleather",
+      "version": "1.0.0",
+      "name": "Rotten Leather",
+      "environment": "*",
+      "source": "rotten-leather-fabric-26.1.2-1.0.0.jar"
+    },
+    {
+      "id": "rottenleather",
+      "version": "1.0.0",
+      "name": "Rotten Leather",
+      "environment": "*",
+      "source": "rotten-leather-fabric-26.1.2-1.0.0.jar"
+    },
+    {
+      "id": "rusticdelight",
+      "version": "1.7.0",
+      "name": "Rustic Delight",
+      "environment": "*",
+      "source": "[乡村乐事] rusticdelight-fabric-26.1-1.7.0.jar"
+    },
+    {
+      "id": "rusticdelight",
+      "version": "1.7.0",
+      "name": "Rustic Delight",
+      "environment": "*",
+      "source": "[乡村乐事] rusticdelight-fabric-26.1-1.7.0.jar"
+    },
+    {
+      "id": "shogi",
+      "version": "26.1.2.8",
+      "name": "Shogi",
+      "environment": "*",
+      "source": "shogi-fabric-26.1.2-26.1.2.8.jar"
+    },
+    {
+      "id": "shogi",
+      "version": "26.1.2.8",
+      "name": "Shogi",
+      "environment": "*",
+      "source": "shogi-fabric-26.1.2-26.1.2.8.jar"
+    },
+    {
+      "id": "simple_copper_pipes",
+      "version": "2.1.6",
+      "name": "Simple Copper Pipes",
+      "environment": "*",
+      "source": "SimpleCopperPipes-mc26.1-2.1.6.jar"
+    },
+    {
+      "id": "simple_copper_pipes",
+      "version": "2.1.6",
+      "name": "Simple Copper Pipes",
+      "environment": "*",
+      "source": "SimpleCopperPipes-mc26.1-2.1.6.jar"
+    },
+    {
+      "id": "skeletonaifix",
+      "version": "26.1.0",
+      "name": "Skeleton AI Fix",
+      "environment": "*",
+      "source": "[骷髅 AI 修复] SkeletonAIFix-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "skeletonaifix",
+      "version": "26.1.0",
+      "name": "Skeleton AI Fix",
+      "environment": "*",
+      "source": "[骷髅 AI 修复] SkeletonAIFix-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "storagedrawers",
+      "version": "26.1.0.2",
+      "name": "Storage Drawers",
+      "environment": "*",
+      "source": "StorageDrawers-fabric-26.1.0.2.jar"
+    },
+    {
+      "id": "storagedrawers",
+      "version": "26.1.0.2",
+      "name": "Storage Drawers",
+      "environment": "*",
+      "source": "StorageDrawers-fabric-26.1.0.2.jar"
+    },
+    {
+      "id": "strawberrylib",
+      "version": "26.1-r11",
+      "name": "StrawberryLib",
+      "environment": "*",
+      "source": "strawberrylib-fabric-26.1-r11.jar"
+    },
+    {
+      "id": "strawberrylib",
+      "version": "26.1-r11",
+      "name": "StrawberryLib",
+      "environment": "*",
+      "source": "strawberrylib-fabric-26.1-r11.jar"
+    },
+    {
+      "id": "supermartijn642corelib",
+      "version": "1.1.24+a",
+      "name": "SuperMartijn642\u0027s Core Lib",
+      "environment": "*",
+      "source": "supermartijn642corelib-1.1.24a-fabric-mc26.1.jar"
+    },
+    {
+      "id": "supermartijn642corelib",
+      "version": "1.1.24+a",
+      "name": "SuperMartijn642\u0027s Core Lib",
+      "environment": "*",
+      "source": "supermartijn642corelib-1.1.24a-fabric-mc26.1.jar"
+    },
+    {
+      "id": "t_and_t",
+      "version": "1.13.11",
+      "name": "Towns and Towers",
+      "environment": "*",
+      "source": "t_and_t-fabric-neoforge-1.13.11.jar"
+    },
+    {
+      "id": "t_and_t",
+      "version": "1.13.11",
+      "name": "Towns and Towers",
+      "environment": "*",
+      "source": "t_and_t-fabric-neoforge-1.13.11.jar"
+    },
+    {
+      "id": "tacz",
+      "version": "1.1.8+fabric.26.1.2.R3-hotfix",
+      "name": "[UNOFFICIAL] TaCZ Refabricated (26.1.2 R3-hotfix)",
+      "environment": "*",
+      "source": "TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R3-hotfix.jar"
+    },
+    {
+      "id": "tacz",
+      "version": "1.1.8+fabric.26.1.2.R3-hotfix",
+      "name": "[UNOFFICIAL] TaCZ Refabricated (26.1.2 R3-hotfix)",
+      "environment": "*",
+      "source": "TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R3-hotfix.jar"
+    },
+    {
+      "id": "taxfreelevels",
+      "version": "1.5.4",
+      "name": "Tax Free Levels",
+      "environment": "*",
+      "source": "[免税附魔] TaxFreeLevels-1.5.4-fabric-26.1.jar"
+    },
+    {
+      "id": "taxfreelevels",
+      "version": "1.5.4",
+      "name": "Tax Free Levels",
+      "environment": "*",
+      "source": "[免税附魔] TaxFreeLevels-1.5.4-fabric-26.1.jar"
+    },
+    {
+      "id": "terrablender",
+      "version": "26.1.2.0.3",
+      "name": "TerraBlender",
+      "environment": "*",
+      "source": "TerraBlender-fabric-26.1.2-26.1.2.0.3.jar"
+    },
+    {
+      "id": "terrablender",
+      "version": "26.1.2.0.3",
+      "name": "TerraBlender",
+      "environment": "*",
+      "source": "TerraBlender-fabric-26.1.2-26.1.2.0.3.jar"
+    },
+    {
+      "id": "terralith",
+      "version": "2.6.2",
+      "name": "Terralith",
+      "source": "Terralith_26.1_v2.6.2_Fabric.jar"
+    },
+    {
+      "id": "terralith",
+      "version": "2.6.2",
+      "name": "Terralith",
+      "source": "Terralith_26.1_v2.6.2_Fabric.jar"
+    },
+    {
+      "id": "thecopperierage",
+      "version": "1.1.5-mc26.1",
+      "name": "The Copperier Age",
+      "environment": "*",
+      "source": "TheCopperierAge-1.1.5-mc26.1.jar"
+    },
+    {
+      "id": "thecopperierage",
+      "version": "1.1.5-mc26.1",
+      "name": "The Copperier Age",
+      "environment": "*",
+      "source": "TheCopperierAge-1.1.5-mc26.1.jar"
+    },
+    {
+      "id": "toneko",
+      "version": "2.0.3",
+      "name": "toNeko",
+      "environment": "*",
+      "source": "toneko-fabric-2.0.3.jar"
+    },
+    {
+      "id": "toneko",
+      "version": "2.0.3",
+      "name": "toNeko",
+      "environment": "*",
+      "source": "toneko-fabric-2.0.3.jar"
+    },
+    {
+      "id": "trade_cycling",
+      "version": "1.0.21+26.1.2",
+      "name": "Trade Cycling",
+      "environment": "*",
+      "source": "trade-cycling-fabric-1.0.21+26.1.2.jar"
+    },
+    {
+      "id": "trade_cycling",
+      "version": "1.0.21+26.1.2",
+      "name": "Trade Cycling",
+      "environment": "*",
+      "source": "trade-cycling-fabric-1.0.21+26.1.2.jar"
+    },
+    {
+      "id": "tradingpost",
+      "version": "26.1.0",
+      "name": "Trading Post",
+      "environment": "*",
+      "source": "[交易站] TradingPost-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "tradingpost",
+      "version": "26.1.0",
+      "name": "Trading Post",
+      "environment": "*",
+      "source": "[交易站] TradingPost-v26.1.0-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "trashslot",
+      "version": "26.1.2.4",
+      "name": "TrashSlot",
+      "environment": "*",
+      "source": "[垃圾槽] trashslot-fabric-26.1.2-26.1.2.4.jar"
+    },
+    {
+      "id": "trashslot",
+      "version": "26.1.2.4",
+      "name": "TrashSlot",
+      "environment": "*",
+      "source": "[垃圾槽] trashslot-fabric-26.1.2-26.1.2.4.jar"
+    },
+    {
+      "id": "travelersbackpack",
+      "version": "11.2.10",
+      "name": "Traveler\u0027s Backpack",
+      "environment": "*",
+      "source": "[旅行者背包] travelersbackpack-fabric-26.1.2-11.2.10.jar"
+    },
+    {
+      "id": "travelersbackpack",
+      "version": "11.2.10",
+      "name": "Traveler\u0027s Backpack",
+      "environment": "*",
+      "source": "[旅行者背包] travelersbackpack-fabric-26.1.2-11.2.10.jar"
+    },
+    {
+      "id": "trinkets_updated",
+      "version": "4.0.0-beta.3+26.1",
+      "name": "Trinkets Updated",
+      "environment": "*",
+      "source": "trinkets-4.0.0-beta.3+26.1.jar"
+    },
+    {
+      "id": "trinkets_updated",
+      "version": "4.0.0-beta.3+26.1",
+      "name": "Trinkets Updated",
+      "environment": "*",
+      "source": "trinkets-4.0.0-beta.3+26.1.jar"
+    },
+    {
+      "id": "tweaksdelight",
+      "version": "26.04.07+26.1-fabric",
+      "name": "Tweaks Delight",
+      "environment": "*",
+      "source": "tweaksdelight-26.04.07+26.1-fabric.jar"
+    },
+    {
+      "id": "tweaksdelight",
+      "version": "26.04.07+26.1-fabric",
+      "name": "Tweaks Delight",
+      "environment": "*",
+      "source": "tweaksdelight-26.04.07+26.1-fabric.jar"
+    },
+    {
+      "id": "universalenchants",
+      "version": "26.1.1",
+      "name": "Universal Enchants",
+      "environment": "*",
+      "source": "[通用附魔] UniversalEnchants-v26.1.1-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "universalenchants",
+      "version": "26.1.1",
+      "name": "Universal Enchants",
+      "environment": "*",
+      "source": "[通用附魔] UniversalEnchants-v26.1.1-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "vanilla_spawners_expanded",
+      "version": "1.2.0",
+      "name": "Vanilla Spawners Expanded",
+      "environment": "*",
+      "source": "vanilla_spawners_expanded-1.2.0.jar"
+    },
+    {
+      "id": "vanilla_spawners_expanded",
+      "version": "1.2.0",
+      "name": "Vanilla Spawners Expanded",
+      "environment": "*",
+      "source": "vanilla_spawners_expanded-1.2.0.jar"
+    },
+    {
+      "id": "variantsandventures",
+      "version": "1.0.26",
+      "name": "Variants\u0026Ventures",
+      "environment": "*",
+      "source": "[变种与冒险] variantsandventures-fabric-1.0.26+mc26.1.2.jar"
+    },
+    {
+      "id": "variantsandventures",
+      "version": "1.0.26",
+      "name": "Variants\u0026Ventures",
+      "environment": "*",
+      "source": "[变种与冒险] variantsandventures-fabric-1.0.26+mc26.1.2.jar"
+    },
+    {
+      "id": "vibrantparrots",
+      "version": "26.1.2",
+      "name": "Vibrant Parrots",
+      "environment": "*",
+      "source": "VibrantParrots-v26.1.2-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "vibrantparrots",
+      "version": "26.1.2",
+      "name": "Vibrant Parrots",
+      "environment": "*",
+      "source": "VibrantParrots-v26.1.2-mc26.1.x-Fabric.jar"
+    },
+    {
+      "id": "visibletraders",
+      "version": "2.4.0",
+      "name": "Visible Traders",
+      "source": "Visible Traders-2.4.0-universal.jar"
+    },
+    {
+      "id": "visibletraders",
+      "version": "2.4.0",
+      "name": "Visible Traders",
+      "source": "Visible Traders-2.4.0-universal.jar"
+    },
+    {
+      "id": "waystones",
+      "version": "26.1.2.16",
+      "name": "Waystones",
+      "environment": "*",
+      "source": "[传送石碑／指路石] waystones-fabric-26.1.2-26.1.2.16.jar"
+    },
+    {
+      "id": "waystones",
+      "version": "26.1.2.16",
+      "name": "Waystones",
+      "environment": "*",
+      "source": "[传送石碑／指路石] waystones-fabric-26.1.2-26.1.2.16.jar"
+    },
+    {
+      "id": "xaerominimap",
+      "version": "26.5.0",
+      "name": "Xaero\u0027s Minimap",
+      "environment": "*",
+      "source": "xaerominimap-fabric-26.1.2-26.5.0.jar"
+    },
+    {
+      "id": "xaerominimap",
+      "version": "26.5.0",
+      "name": "Xaero\u0027s Minimap",
+      "environment": "*",
+      "source": "xaerominimap-fabric-26.1.2-26.5.0.jar"
+    },
+    {
+      "id": "xaeroworldmap",
+      "version": "1.46.0",
+      "name": "Xaero\u0027s World Map",
+      "environment": "*",
+      "source": "xaeroworldmap-fabric-26.1.2-1.46.0.jar"
+    },
+    {
+      "id": "xaeroworldmap",
+      "version": "1.46.0",
+      "name": "Xaero\u0027s World Map",
+      "environment": "*",
+      "source": "xaeroworldmap-fabric-26.1.2-1.46.0.jar"
+    },
+    {
+      "id": "yet_another_config_lib_v3",
+      "version": "3.9.6+26.1-fabric",
+      "name": "YetAnotherConfigLib",
+      "environment": "*",
+      "source": "yet_another_config_lib_v3-3.9.6+26.1-fabric.jar"
+    },
+    {
+      "id": "yet_another_config_lib_v3",
+      "version": "3.9.6+26.1-fabric",
+      "name": "YetAnotherConfigLib",
+      "environment": "*",
+      "source": "yet_another_config_lib_v3-3.9.6+26.1-fabric.jar"
+    },
+    {
+      "id": "yungsapi",
+      "version": "26.1.2-Fabric-6.1.3",
+      "name": "YUNG\u0027s API",
+      "environment": "*",
+      "source": "YungsApi-26.1.3-Fabric-6.1.3.jar"
+    },
+    {
+      "id": "yungsapi",
+      "version": "26.1.2-Fabric-6.1.3",
+      "name": "YUNG\u0027s API",
+      "environment": "*",
+      "source": "YungsApi-26.1.3-Fabric-6.1.3.jar"
+    },
+    {
+      "id": "yungsextras",
+      "version": "26.1.2-Fabric-6.1.0",
+      "name": "YUNG\u0027s Extras",
+      "environment": "*",
+      "source": "YungsExtras-26.1.2-Fabric-6.1.0.jar"
+    },
+    {
+      "id": "yungsextras",
+      "version": "26.1.2-Fabric-6.1.0",
+      "name": "YUNG\u0027s Extras",
+      "environment": "*",
+      "source": "YungsExtras-26.1.2-Fabric-6.1.0.jar"
+    }
+  ],
+  "mods_failed": 0,
+  "notes": [
+    "服务端真正要求哪些自定义通道，只有在真正的握手时才能观测：login 阶段服务端用 custom_query 下发一个自选的 identifier（代理/登录插件常用），客户端必须原样回 custom_query_answer；config/play 阶段还有 register 列表、Velocity 的 modern forwarding 等。静态导出只能给出 jar 里声明了什么，给不出对端要什么。",
+    "protocol 里的条目分两类：kind\u003dchannel 是固定的自定义通道 id；kind\u003dpacket 是协议包类型 id，包体里带的才是任意通道名，别把 packet 当通道去注册。",
+    "26.1 的原版 jar 里已经搜不到 minecraft:register / minecraft:unregister 的字符串，说明原版不再处理这两个通道；旧资料里让 bot 先发 register 的做法对本版本不适用，通道名实际是跟着 custom_payload 包走的（例如 BungeeCord / Velocity 自己处理）。",
+    "mods 只扫顶层 fabric.mod.json；fabric-loader 的 jar-in-jar（META-INF/jars/*.jar）里的模组没有展开，需要的话得递归解包。",
+    "net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.PLAY_C2S 读不到（NoSuchFieldException），这个版本的 fabric-api 字段名可能不同。",
+    "net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.PLAY_S2C 读不到（NoSuchFieldException），这个版本的 fabric-api 字段名可能不同。",
+    "net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.CONFIGURATION_C2S 读不到（NoSuchFieldException），这个版本的 fabric-api 字段名可能不同。",
+    "net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.CONFIGURATION_S2C 读不到（NoSuchFieldException），这个版本的 fabric-api 字段名可能不同。",
+    "fabric-api 的 PayloadTypeRegistry 类在，但四个注册表都枚举不出条目：注册通常在 ModInitializer 里做，静态导出时还没跑过。",
+    "原版游戏 jar（client.jar）里没有 fabric.mod.json；id\u003dminecraft 这一条按 fabric-loader 运行时合成的内置模组补的，version 取自 meta（26.1.2）。",
+    "原版游戏 jar（server-26.1.2.jar）里没有 fabric.mod.json；id\u003dminecraft 这一条按 fabric-loader 运行时合成的内置模组补的，version 取自 meta（26.1.2）。"
+  ]
+}
