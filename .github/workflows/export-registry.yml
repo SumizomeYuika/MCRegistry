@@ -113,10 +113,12 @@ jobs:
           ls "$SRV/mods/" | wc -l
 
           OUT="$GAMEDIR/registry-export/$OUTNAME.json"
-          mkdir -p "$(dirname "$OUT")"
+          TABLES="$GAMEDIR/registry-export/tables"
+          mkdir -p "$(dirname "$OUT")" "$TABLES"
+          # out=主表另存一份（老用法）；outdir=九张表的输出目录（新）
           # --jvm 是 server launch 的子命令参数（顶层 launch 才是 -j）
           headlessmc server launch "server-fabric-$MCVER" \
-            --jvm "-Dmcreexport.out=$OUT" \
+            --jvm "-Dmcreexport.out=$OUT -Dmcreexport.outdir=$TABLES" \
             || echo "[warn] server launch 返回非 0，看下面有没有产物"
 
           # 服务端跑完会把文件写到那个绝对路径；若没写出来，去服务端目录翻一下
@@ -130,9 +132,10 @@ jobs:
         if: ${{ github.event.inputs.mode == 'client' }}
         run: |
           OUT="$GAMEDIR/registry-export/$OUTNAME.json"
-          mkdir -p "$(dirname "$OUT")"
+          TABLES="$GAMEDIR/registry-export/tables"
+          mkdir -p "$(dirname "$OUT")" "$TABLES"
           headlessmc launch --headless --offline \
-            -j "-Dmcreexport.out=$OUT" \
+            -j "-Dmcreexport.out=$OUT -Dmcreexport.outdir=$TABLES" \
             "$MCVER" || echo "[warn] launch 返回非 0，看下面有没有产物"
 
       # 没产物必须红。把"没跑起来"当成"没问题"是这类流程最容易犯的错。
@@ -145,7 +148,11 @@ jobs:
             find "$GAMEDIR" -name '*.json' | head -20
             exit 1
           }
+          # 先卡主表（老门槛），再卡八张扩展表。缺任何一张都红——
+          # "只导出了主表" 和 "导出失败" 对下游是同一种不可用。
           python3 scripts/verify_export.py "$OUT" "$MINMOD"
+          python3 scripts/verify_export.py --dir "$GAMEDIR/registry-export/tables" \
+            --core "$OUT" --min-mod-blocks "$MINMOD"
 
       - name: Commit result
         run: |
@@ -158,6 +165,14 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 主表保持 data/<名字>.json（下游按老路径读），
+          # 扩展表放 data/<名字>/ 目录。注意：整目录可能几十 MB，
+          # 大整合包建议改走 release 附件（见 README「产物体积」）。
+          if [ -d "$GAMEDIR/registry-export/tables" ]; then
+            mkdir -p "data/$OUTNAME"
+            cp -f "$GAMEDIR"/registry-export/tables/*.json "data/$OUTNAME/" 2>/dev/null || true
+            git add "data/$OUTNAME"
+          fi
           git add "data/$OUTNAME.json"
           if git diff --staged --quiet; then
             echo "注册表无变化"

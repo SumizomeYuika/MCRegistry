@@ -98,6 +98,53 @@ curl -X POST \
 - `registries` 里的顺序就是该注册表的 raw id 顺序（Holder 的 VarInt id）
 - `blockStates` 的 `id` 就是网络上用的 state id，可以直接建数组查表
 
+### 扩展表（每次导出共 9 个文件）
+
+`registries.json` 保持上面的格式**不变**（下游不需要改）。其余八张表按需读：
+
+| 文件 | 内容 |
+|---|---|
+| `blocks.json` | 方块属性 + 挖掘需求（硬度、要不要正确工具、`tool`/`min_tier`、光照、标签） |
+| `tags.json` | 标签表（block/item/fluid，`#` 引用已展开） |
+| `items.json` | 物品 + 默认数据组件（1.20.5+ 的 `DataComponentMap`） |
+| `recipes.json` | 全部配方（数据包原始 JSON，含 type 统计） |
+| `translations.json` | 翻译总表（默认 en_us，可多语言） |
+| `assets.json` | blockstates/models/textures/gui/items 索引（jar + size + sha1） |
+| `gui.json` | 菜单类型、GUI 贴图（带宽高）、17 个菜单的真实槽位坐标 |
+| `channels.json` | 协议固定通道 + 模组清单 |
+
+完整字段契约见 **[docs/EXPORT_SCHEMA.md](docs/EXPORT_SCHEMA.md)**。
+
+用系统属性控制导什么：
+
+```bash
+-Dmcreexport.outdir=/path/to/tables      # 输出目录
+-Dmcreexport.only=blocks,items           # 只导这几张
+-Dmcreexport.lang=en_us,zh_cn            # 语言
+-Dmcreexport.tags=block,item,fluid|*     # 标签类别
+-Dmcreexport.assets.copy=true            # 连模型/贴图文件本体一起复制
+```
+
+**产物体积**：原版大约 `registries.json` 6.8 MB + 其余合计 5 MB 左右；
+整合包的 `assets.json`/`recipes.json` 可能到几十 MB。CI 会把它们提交到
+`data/<名字>/`，大包建议改走 release 附件，别让 git 仓库膨胀。
+
+## 本地验证（不需要 Gradle / Loom）
+
+26.1.2 起客户端 jar 是反混淆的，所以可以不装 Gradle 直接编译验证：
+
+```bash
+javac -nowarn -encoding UTF-8 -d /tmp/out \
+  -cp "client-26.1.2.jar:$(ls lib/*.jar | tr '\n' ':')" \
+  $(find src/main/java -name '*.java')
+
+# RunExport: SharedConstants.tryDetectVersion(); Bootstrap.bootStrap(); Exporter.export();
+java -Xmx3G -cp "client-26.1.2.jar:lib/*:/tmp/out:." \
+  -Dmcreexport.outdir=/tmp/export RunExport
+
+python3 scripts/verify_export.py --dir /tmp/export
+```
+
 ## 实现要点（踩过的坑）
 
 **不用 fabric-api。** 只依赖 Loader 的 `ModInitializer` / `ClientModInitializer`，

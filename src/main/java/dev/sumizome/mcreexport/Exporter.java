@@ -1,11 +1,51 @@
 package dev.sumizome.mcreexport;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import dev.sumizome.mcreexport.dump.AssetDump;
+import dev.sumizome.mcreexport.dump.BlockDump;
+import dev.sumizome.mcreexport.dump.BuildContext;
+import dev.sumizome.mcreexport.dump.ChannelDump;
+import dev.sumizome.mcreexport.dump.Dumper;
+import dev.sumizome.mcreexport.dump.GuiDump;
+import dev.sumizome.mcreexport.dump.ItemDump;
+import dev.sumizome.mcreexport.dump.JarScanner;
+import dev.sumizome.mcreexport.dump.LangDump;
+import dev.sumizome.mcreexport.dump.RecipeDump;
+import dev.sumizome.mcreexport.dump.TagDump;
+
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 /**
  * 导出模组的核心逻辑，与入口点解耦。
  *
- * 只依赖原版类（Bootstrap / BuiltInRegistries / Block / Registry），
+ * 只依赖原版类（Bootstrap / BuiltInRegistries / Block / Registry）和 gson，
  * 不依赖 fabric-api，这样即使整合包里 fabric-api 版本和 26.1.2 对不上，
  * 导出这一步也不会被拖死。
+ *
+ * 产出一组表，每张表一个文件（见 {@link #dumpers()}）：
+ * <pre>
+ * registries.json   版本 + 注册表清单 + 方块状态表（区块 id 的唯一权威来源）
+ * blocks.json       方块属性与挖掘需求
+ * tags.json         标签（挖掘工具/等级、物品分类的原始依据）
+ * items.json        物品与默认数据组件
+ * recipes.json      全部配方
+ * translations.json 语言表
+ * assets.json       方块贴图/模型索引
+ * gui.json          菜单类型、GUI 贴图与槽位
+ * channels.json     声明的网络通道
+ * </pre>
  */
 public final class Exporter {
 	private Exporter() {
@@ -59,13 +99,27 @@ public final class Exporter {
 		}
 	}
 
+	/** 全部导出器。新增一类数据只需要在这里挂一个实现。 */
+	private static List<Dumper> dumpers() {
+		List<Dumper> list = new ArrayList<>();
+		list.add(new BlockDump());
+		list.add(new TagDump());
+		list.add(new ItemDump());
+		list.add(new RecipeDump());
+		list.add(new LangDump());
+		list.add(new AssetDump());
+		list.add(new ChannelDump());
+		list.add(new GuiDump());
+		return list;
+	}
+
 	/**
-	 * 导出全部注册表 + 方块状态表。
+	 * 导出全部数据。
 	 *
 	 * 必须在 Bootstrap.bootStrap() 之后调用，否则 BuiltInRegistries 是空的。
-	 * 返回写出的文件路径，失败抛异常（让 CI 直接红，而不是静默产出空文件）。
+	 * 返回主文件路径，失败抛异常（让 CI 直接红，而不是静默产出空文件）。
 	 */
-	public static java.nio.file.Path export() throws Exception {
+	public static Path export() throws Exception {
 		synchronized (Exporter.class) {
 			if (done) {
 				return null;
@@ -73,24 +127,75 @@ public final class Exporter {
 			done = true;
 		}
 
-		com.google.gson.JsonObject root = new com.google.gson.JsonObject();
+		Gson gson = new GsonBuilder().setPrettyPrinting().create();
+		Path outDir = resolveOutDir();
+		Files.createDirectories(outDir);
 
-		// ---------- 0. 版本信息 ----------
-		// 用 SharedConstants 拿真实版本号/协议号，不要写死 26.1.2：
-		// 同一个模组也要能在别的版本上跑，写死会骗人。
-		net.minecraft.WorldVersion version = net.minecraft.SharedConstants.getCurrentVersion();
-		com.google.gson.JsonObject meta = new com.google.gson.JsonObject();
-		meta.addProperty("id", version.id());
-		meta.addProperty("name", version.name());
-		meta.addProperty("protocol", version.protocolVersion());
-		// dataVersion() 返回 record DataVersion，不是 int，要用 .version()
-		net.minecraft.world.level.storage.DataVersion dv = version.dataVersion();
-		meta.addProperty("dataVersion", dv == null ? -1 : dv.version());
-		meta.addProperty("dataSeries", dv == null ? null : dv.series());
-		root.add("meta", meta);
+		try (JarScanner jars = JarScanner.discover()) {
+			System.out.println("[mcreexport] 索引 jar " + jars.jarCount() + " 个: " + jars.jarNames());
+			boolean copyAssets = Boolean.parseBoolean(System.getProperty("mcreexport.assets.copy", "false"));
+			BuildContext ctx = new BuildContext(gson, outDir, jars, copyAssets);
 
-		// ---------- 1. 所有注册表的 id 列表 ----------
-		com.google.gson.JsonObject registries = new com.google.gson.JsonObject();
+			// ---------- 主表：版本 + 注册表 + 方块状态 ----------
+			JsonObject core = new JsonObject();
+			core.add("meta", ctx.metaCopy());
+			exportRegistries(core);
+			exportBlockStates(core);
+
+			Path main = write(gson, outDir, "registries", core);
+
+			// 兼容老用法：-Dmcreexport.out 指定单一文件时，主表再写一份过去。
+			String single = System.getProperty("mcreexport.out", "");
+			if (!single.isBlank()) {
+				Path explicit = Paths.get(single);
+				if (!explicit.toAbsolutePath().normalize().equals(main.toAbsolutePath().normalize())) {
+					if (explicit.getParent() != null) {
+						Files.createDirectories(explicit.getParent());
+					}
+					try (Writer w = Files.newBufferedWriter(explicit, StandardCharsets.UTF_8)) {
+						gson.toJson(core, w);
+					}
+					System.out.println("[mcreexport] 主表另存 " + explicit.toAbsolutePath());
+				}
+			}
+
+			// ---------- 其余各表 ----------
+			Set<String> only = selectedTables();
+			for (Dumper dumper : dumpers()) {
+				if (!only.isEmpty() && !only.contains(dumper.name())) {
+					continue;
+				}
+				long t0 = System.currentTimeMillis();
+				try {
+					JsonObject out = dumper.dump(ctx);
+					if (out == null) {
+						System.out.println("[mcreexport] " + dumper.name() + ": 当前环境不适用，跳过");
+						continue;
+					}
+					Path p = write(gson, outDir, dumper.name(), out);
+					System.out.println("[mcreexport] " + dumper.name() + " -> " + p.toAbsolutePath()
+							+ " (" + Files.size(p) / 1024 + " KB, "
+							+ (System.currentTimeMillis() - t0) + " ms)");
+				} catch (Throwable t) {
+					// 一张表挂了不该让整次导出前功尽弃，但也绝不能静默：
+					// 写一份带 error 的文件，verify 脚本会把它当失败。
+					System.err.println("[mcreexport] " + dumper.name() + " 导出失败: " + t);
+					t.printStackTrace();
+					JsonObject err = new JsonObject();
+					err.add("meta", ctx.metaCopy());
+					err.addProperty("error", String.valueOf(t));
+					write(gson, outDir, dumper.name(), err);
+				}
+			}
+			return main;
+		}
+	}
+
+	// ---------------------------------------------------------------- 各类数据
+
+	/** 所有注册表的 id 列表。 */
+	private static void exportRegistries(JsonObject root) {
+		JsonObject registries = new JsonObject();
 		int registryCount = 0;
 		int entryCount = 0;
 
@@ -99,7 +204,7 @@ public final class Exporter {
 			if (registry == null) {
 				continue;
 			}
-			com.google.gson.JsonArray ids = new com.google.gson.JsonArray();
+			JsonArray ids = new JsonArray();
 			for (Object entry : registry) {
 				net.minecraft.resources.Identifier id = ((net.minecraft.core.Registry) registry).getKey(entry);
 				if (id != null) {
@@ -111,12 +216,20 @@ public final class Exporter {
 			registryCount++;
 		}
 		root.add("registries", registries);
+		root.addProperty("registry_count", registryCount);
+		root.addProperty("entry_count", entryCount);
+	}
 
-		// ---------- 2. 方块状态表（最重要） ----------
-		// Block.BLOCK_STATE_REGISTRY 是扁平 id -> BlockState，区块包里的 palette
-		// 用的就是这套 id。必须逐 id 走一遍，才能把 stateId 翻成方块名 + 属性。
-		com.google.gson.JsonArray states = new com.google.gson.JsonArray();
-		net.minecraft.core.IdMapper<net.minecraft.world.level.block.state.BlockState> stateRegistry = net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY;
+	/**
+	 * 方块状态表（最重要）。
+	 *
+	 * Block.BLOCK_STATE_REGISTRY 是扁平 id -> BlockState，区块包里的 palette
+	 * 用的就是这套 id。必须逐 id 走一遍，才能把 stateId 翻成方块名 + 属性。
+	 */
+	private static void exportBlockStates(JsonObject root) {
+		JsonArray states = new JsonArray();
+		net.minecraft.core.IdMapper<net.minecraft.world.level.block.state.BlockState> stateRegistry =
+				net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY;
 
 		// IdMapper 的 byId 对空洞返回 null，且没有直接的 size() 暴露出来。
 		// 用 IdMap 的迭代器拿最大 id 不靠谱，这里靠「连续探测」：
@@ -132,11 +245,11 @@ public final class Exporter {
 				continue;
 			}
 			trailingNulls = 0;
-			com.google.gson.JsonObject obj = new com.google.gson.JsonObject();
+			JsonObject obj = new JsonObject();
 			obj.addProperty("id", id);
 			obj.addProperty("block", blockName(state));
 
-			com.google.gson.JsonObject props = new com.google.gson.JsonObject();
+			JsonObject props = new JsonObject();
 			for (net.minecraft.world.level.block.state.properties.Property<?> property : state.getProperties()) {
 				props.addProperty(property.getName(), propertyValueName(state, property));
 			}
@@ -147,22 +260,41 @@ public final class Exporter {
 			id++;
 		}
 		root.add("blockStates", states);
+		root.addProperty("block_state_count", states.size());
+	}
 
-		// ---------- 3. 写盘 ----------
-		String outPath = System.getProperty("mcreexport.out", "registry-export/registries.json");
-		java.nio.file.Path out = java.nio.file.Paths.get(outPath);
-		if (out.getParent() != null) {
-			java.nio.file.Files.createDirectories(out.getParent());
-		}
-		com.google.gson.Gson gson = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-		try (java.io.Writer writer = java.nio.file.Files.newBufferedWriter(out, java.nio.charset.StandardCharsets.UTF_8)) {
-			gson.toJson(root, writer);
-		}
+	// ---------------------------------------------------------------- 工具
 
-		System.out.println("[mcreexport] registries=" + registryCount
-				+ " entries=" + entryCount
-				+ " blockStates=" + states.size()
-				+ " -> " + out.toAbsolutePath());
+	/** 输出目录：显式 outdir 优先，其次 out 文件所在目录，最后默认 registry-export。 */
+	private static Path resolveOutDir() {
+		String dir = System.getProperty("mcreexport.outdir", "");
+		if (!dir.isBlank()) {
+			return Paths.get(dir);
+		}
+		String single = System.getProperty("mcreexport.out", "");
+		if (!single.isBlank()) {
+			Path parent = Paths.get(single).toAbsolutePath().getParent();
+			if (parent != null) {
+				return parent.resolve("tables");
+			}
+		}
+		return Paths.get("registry-export");
+	}
+
+	private static Set<String> selectedTables() {
+		String only = System.getProperty("mcreexport.only", "");
+		Set<String> set = new LinkedHashSet<>();
+		if (!only.isBlank()) {
+			Arrays.stream(only.split(",")).map(String::trim).filter(s -> !s.isEmpty()).forEach(set::add);
+		}
+		return set;
+	}
+
+	private static Path write(Gson gson, Path dir, String name, JsonObject json) throws Exception {
+		Path out = dir.resolve(name + ".json");
+		try (Writer writer = Files.newBufferedWriter(out, StandardCharsets.UTF_8)) {
+			gson.toJson(json, writer);
+		}
 		return out;
 	}
 
