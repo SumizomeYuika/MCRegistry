@@ -207,23 +207,22 @@ key 是组件注册 id。某个组件编码失败时该物品仍会导出，另�
 
 ## 8. `gui.json`
 
+**以槽位为主**：默认只输出菜单清单 + 槽位坐标，不写贴图索引（背景贴图去
+`assets.json` 的 `gui` 组查，那边本来就有 jar/size/sha1）。
+
 ```json
 {
   "meta": { ... },
   "menu_count": 25,
   "menus": ["minecraft:anvil", "minecraft:beacon", "..."],
-  "textures": {
-    "minecraft:container/inventory": { "jar": "client-26.1.2.jar", "size": 454,
-      "sha1": "…", "width": 256, "height": 256 }
-  },
   "texture_count": 523,
-  "gui_file_count": 566,
-  "gui_entry_count": 620,
   "slots": {
     "minecraft:inventory": {
       "texture": "minecraft:container/inventory",
+      "bounds_checked": true,
       "source": "runtime:net.minecraft.world.inventory.InventoryMenu",
-      "slots": [[8, 84, 0, "inventory"], [26, 84, 1, "inventory"]],
+      "count": 46,
+      "slots": [[154, 28, 0, "result"], [98, 18, 1, "container"], "..."],
       "note": "数组含义 [x, y, 全局槽号, 区域]"
     }
   },
@@ -232,17 +231,20 @@ key 是组件注册 id。某个组件编码失败时该物品仍会导出，另�
 }
 ```
 
-- `menus`：`BuiltInRegistries.MENU` 全量（26.1 原版 25 个）
-- `textures`：`textures/gui/**` 的 PNG 索引，宽高从 PNG 的 IHDR 直接读；
-  `523` 是 PNG 张数，`566` 是文件数（含 `.mcmeta`），`620` 是 zip 条目数（含目录）——
-  三个数别混用。sprite 表（`gui/sprites/**`）在 `note`/`notes` 里有标记
 - `slots`：槽位坐标**不在数据文件里**，是写死在各个 `*Menu` 构造器里的。
   这里不是猜常量，而是**真的把菜单构造出来**（`new InventoryMenu(...)` /
-  `MenuType.create(id, inventory)`），直接读 `Slot.x` / `Slot.y`，所以和运行时一致。
-  每个菜单都过了四道校验（36 个玩家槽位的 3×9 网格、越界、重叠、贴图存在）才落盘
+  `MenuType.create(id, inventory)`），直接读 `Slot.x` / `Slot.y`
+- 每个条目都过校验才落盘：36 个玩家槽位齐全、严格 3×9 网格、列距 18、行距 18、
+  快捷栏下移 58、槽位互不重叠
+- `texture` 与 `bounds_checked`：有客户端界面类时能拿到背景贴图，
+  就额外做「槽位不越出贴图边界」的校验并写 `bounds_checked: true`；
+  纯服务端环境没有界面类 → 不写 `texture`、`bounds_checked: false`，
+  **但槽位照样导出**，其余校验不变
+- `texture_count` 只是数量（内部为校验读过 PNG 头），想连贴图索引一起要就加
+  `-Dmcreexport.gui.textures=true`
 - 需要真实 `Player`/`Level` 的菜单（furnace/smoker/blast_furnace/brewing_stand/
-  stonecutter/smithing/loom/enchantment）构造不出来，**不会出现在 `slots` 里**，
-  名单写在 `notes`；它们的格子只能按 18px 网格 + 面板尺寸推算
+  stonecutter/smithing/loom/enchantment）构造不出来，不会出现在 `slots`，
+  名单写在 `notes`
 - `minecraft:inventory` 不是 `MENU` 注册表项：原版玩家背包界面不走 `MenuType`
 
 ---

@@ -110,7 +110,7 @@ curl -X POST \
 | `recipes.json` | 全部配方（数据包原始 JSON，含 type 统计） |
 | `translations.json` | 翻译总表（默认 en_us，可多语言） |
 | `assets.json` | blockstates/models/textures/gui/items 索引（jar + size + sha1） |
-| `gui.json` | 菜单类型、GUI 贴图（带宽高）、17 个菜单的真实槽位坐标 |
+| `gui.json` | 菜单类型 + 真实槽位坐标（17 个菜单 / 885 格；贴图索引默认不写） |
 | `channels.json` | 协议固定通道 + 模组清单 |
 
 完整字段契约见 **[docs/EXPORT_SCHEMA.md](docs/EXPORT_SCHEMA.md)**。

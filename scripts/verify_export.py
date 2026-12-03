@@ -31,7 +31,7 @@ TABLE_MINIMUMS = {
     'items': 1000,
     'recipes': 1000,
     'assets': 5000,
-    'gui': 20,
+    'gui': 10,   # 按槽位覆盖的菜单数算：原版最多 17（8 个要真实 Player/Level）
     'tags': 100,
     'translations': 5000,
     'channels': 1,
@@ -148,7 +148,8 @@ def count_table(name, d):
         idx = d.get('index') or {}
         return sum(len(v) for v in idx.values() if isinstance(v, dict))
     if name == 'gui':
-        return len(d.get('menus') or [])
+        # 这张表的重点是槽位：menus 只是注册表清单，空着也能通过 20 条门槛。
+        return len(d.get('slots') or {})
     if name == 'channels':
         return len(d.get('mods') or [])
     return 0
@@ -181,8 +182,17 @@ def verify_tables(outdir):
             ok('%-13s %5d 条  %6d KB' % (name, n, size_kb))
 
         # 额外的结构性检查，专抓「看着有数据其实是空的」。
-        if name == 'gui' and not (d.get('textures') or {}):
-            fail('gui: textures 为空（GUI 贴图索引没导出来）')
+        if name == 'gui':
+            slots = d.get('slots') or {}
+            if not slots:
+                fail('gui: slots 为空（一个菜单的槽位都没导出来）')
+            else:
+                bad = [k for k, v in slots.items() if not (v.get('slots') or [])]
+                if bad:
+                    fail('gui: 这些菜单的槽位是空的 -> %s' % ', '.join(sorted(bad)[:5]))
+                # 贴图索引默认不输出；有就核对数量，没有不算失败。
+                if d.get('textures') is not None and d.get('texture_count', 0) <= 0:
+                    fail('gui: 输出了 textures 但 texture_count 为 0')
         if name == 'channels' and not (d.get('protocol') or d.get('mods')):
             fail('channels: protocol 与 mods 都为空')
         if name == 'assets':

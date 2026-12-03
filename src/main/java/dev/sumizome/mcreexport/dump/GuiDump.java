@@ -103,8 +103,11 @@ public final class GuiDump implements Dumper {
 		root.addProperty("menu_count", menus.size());
 		root.add("menus", menus);
 
-		// ---------- 贴图索引 ----------
-		Map<String, Texture> textures = dumpTextures(ctx, root, notes);
+		// ---------- 贴图索引（默认不输出，只留内部尺寸用于校验）----------
+		// 下游要的是格子坐标，不是贴图清单；assets.json 里本来就有 gui 组索引，
+		// 再在这里重复一遍只是把 gui.json 撑大三倍。
+		boolean emitTextures = Boolean.getBoolean("mcreexport.gui.textures");
+		Map<String, Texture> textures = dumpTextures(ctx, root, notes, emitTextures);
 
 		// ---------- 槽位 ----------
 		JsonObject slots = dumpSlots(textures, notes);
@@ -131,7 +134,8 @@ public final class GuiDump implements Dumper {
 	 * 这些条目的键会带 {@code sprites/} 前缀（并且带 {@code "sprite": true}），
 	 * 因为它们在游戏里是按 sprite id 引用的，和整张背景图不是一回事。
 	 */
-	private static Map<String, Texture> dumpTextures(BuildContext ctx, JsonObject root, List<String> notes) {
+	private static Map<String, Texture> dumpTextures(BuildContext ctx, JsonObject root, List<String> notes,
+			boolean emit) {
 		JsonObject out = new JsonObject();
 		Map<String, Texture> index = new LinkedHashMap<>();
 		int broken = 0;
@@ -194,7 +198,9 @@ public final class GuiDump implements Dumper {
 					"扫到的 jar 里没有 assets/<ns>/textures/gui/：专用服务端 jar 不含客户端资源。"
 					+ "GUI 贴图与槽位请用 mode=client 导出。");
 		}
-		root.add("textures", out);
+		if (emit) {
+			root.add("textures", out);
+		}
 		root.addProperty("texture_count", out.size());
 
 		// 顺带把 gui 目录下的「文件/条目」总数也报出来：PNG 只是其中一部分，
@@ -320,10 +326,11 @@ public final class GuiDump implements Dumper {
 			if (screenTextures == null) {
 				screenTextures = screenTexturesByMenu(notes);
 			}
+			// 没有客户端界面类 → 拿不到背景贴图。这不影响槽位本身：
+			// 坐标是菜单构造出来的，只是少了「是否越出贴图边界」这一道校验。
 			String texture = screenTextures.get(menu.getClass().getName());
 			if (texture == null) {
 				noTexture.add(id.toString());
-				continue;
 			}
 			if (!slotEntry(out, id.toString(), texture,
 					"runtime:" + menu.getClass().getName(), menu, inventory, textures)) {
@@ -333,9 +340,12 @@ public final class GuiDump implements Dumper {
 
 		notes.add("slots 由真实构造菜单得到（不是静态猜常量）：玩家背包用 new InventoryMenu(...)，"
 				+ "其余用 MenuType.create(id, inventory)，坐标直接读 Slot.x/Slot.y，"
-				+ "所以和原版运行时完全一致。每个条目都校验了：槽位不越出贴图边界、"
-				+ "不互相重叠、36 个玩家背包+快捷栏槽位齐全且严格符合 3×9 / 列距 18 / 行距 18 / "
+				+ "所以和原版运行时完全一致。每个条目都校验了：槽位不互相重叠、"
+				+ "36 个玩家背包+快捷栏槽位齐全且严格符合 3×9 / 列距 18 / 行距 18 / "
 				+ "快捷栏下移 58 的网格。任何一项不过就整条不写。");
+		notes.add("贴图索引默认不输出（-Dmcreexport.gui.textures=true 可开）；"
+				+ "没有贴图时不做「越出贴图边界」的校验，条目的 bounds_checked 会标 false，"
+				+ "其余校验照旧。要背景贴图请看 assets.json 的 gui 组。");
 		notes.add("slots 数组含义 [x, y, 全局槽号, 区域]；x/y 是相对 GUI 左上角的像素坐标（每格 16×16），"
 				+ "全局槽号是菜单内 addSlot 的顺序（等于 AbstractContainerMenu.slots 的下标），"
 				+ "区域取 inventory/hotbar/armor/offhand/container/result。");
@@ -347,7 +357,9 @@ public final class GuiDump implements Dumper {
 			notes.add("slots 跳过（构造需要真实 Player/Level，导出环境拿不到）：" + join(noConstructor));
 		}
 		if (!noTexture.isEmpty()) {
-			notes.add("slots 跳过（找不到对应客户端界面的背景贴图）：" + join(noTexture));
+			notes.add("这些菜单没找到背景贴图（纯服务端环境没有客户端界面类），"
+					+ "槽位照常导出，但没做「越出贴图边界」的校验："
+					+ join(noTexture));
 		}
 		if (!rejected.isEmpty()) {
 			notes.add("slots 跳过（构造结果没过边界/网格校验，疑似不完整菜单）：" + join(rejected));
@@ -370,10 +382,14 @@ public final class GuiDump implements Dumper {
 	 */
 	private static boolean slotEntry(JsonObject out, String key, String textureKey, String source,
 			AbstractContainerMenu menu, Inventory inventory, Map<String, Texture> textures) {
-		Texture tex = textures.get(textureKey);
-		if (tex == null || tex.width() <= 0 || tex.height() <= 0) {
-			return false;
+		Texture tex = textureKey == null ? null : textures.get(textureKey);
+		if (tex != null && (tex.width() <= 0 || tex.height() <= 0)) {
+			tex = null;
 		}
+		// 没有贴图就没有面板尺寸可对齐，边界检查退化成「坐标明显不该出现的值」；
+		// 网格、重叠、36 格齐全这些校验照样跑。
+		int maxX = tex == null ? 1024 : tex.width();
+		int maxY = tex == null ? 1024 : tex.height();
 		List<Slot> list = menu.slots;
 		if (list.isEmpty()) {
 			return false;
@@ -386,7 +402,7 @@ public final class GuiDump implements Dumper {
 		int playerSlots = 0;
 
 		for (Slot s : list) {
-			if (s.x < 0 || s.y < 0 || s.x + SLOT_PX > tex.width() || s.y + SLOT_PX > tex.height()) {
+			if (s.x < 0 || s.y < 0 || s.x + SLOT_PX > maxX || s.y + SLOT_PX > maxY) {
 				return false;
 			}
 			long pos = ((long) s.x << 32) | (s.y & 0xFFFFFFFFL);
@@ -447,7 +463,10 @@ public final class GuiDump implements Dumper {
 		}
 
 		JsonObject entry = new JsonObject();
-		entry.addProperty("texture", textureKey);
+		if (textureKey != null) {
+			entry.addProperty("texture", textureKey);
+		}
+		entry.addProperty("bounds_checked", tex != null);
 		entry.addProperty("source", source);
 		entry.addProperty("count", arr.size());
 		entry.add("slots", arr);
