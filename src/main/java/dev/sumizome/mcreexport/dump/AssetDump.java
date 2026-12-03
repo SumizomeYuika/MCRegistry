@@ -160,6 +160,15 @@ public final class AssetDump implements Dumper {
 		if (ctx.copyAssets) {
 			root.addProperty("copied", copied);
 		}
+		if (count == 0) {
+			// 专用服务端 jar 里根本没有 assets/（资源全在客户端 jar）。
+			// 与其产出一张"看着成功、其实全空"的表让下游踩坑，
+			// 不如显式说明为什么空、以及怎么才能拿到。
+			root.addProperty("unavailable",
+					"扫到的 jar 里没有任何 assets/ 条目：专用服务端 jar 不含客户端资源。"
+					+ "要拿到资源索引请用 mode=client 导出，"
+					+ "或用 -Dmcreexport.jars=<客户端 jar> 补一份客户端 jar。");
+		}
 		root.add("index", index);
 		root.add("group_counts", groupCounts);
 		root.add("skipped_prefixes", skipped);

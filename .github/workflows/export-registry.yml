@@ -87,6 +87,13 @@ jobs:
           python3 scripts/check_deps.py "$GAMEDIR/mods" --mode "$MODE" --mc "$MCVER" || true
 
       # 官方安装方式是 install.sh；没有 npm 包这东西（早期方案写错了）。
+      # 专用服务端的 jar 里只有 data/（数据包），没有 assets/（模型/贴图/GUI）。
+      # 想导出 assets.json / gui.json 就得补一份客户端 jar 交给导出器扫。
+      - name: Download client jar
+        if: env.MODE == 'server'
+        run: |
+          python3 scripts/download_client_jar.py "$MCVER" "$GAMEDIR/client.jar"
+
       - name: Install HeadlessMC
         run: |
           curl -fsSL https://headlesshq.github.io/headlessmc/install.sh \
@@ -118,7 +125,7 @@ jobs:
           # out=主表另存一份（老用法）；outdir=九张表的输出目录（新）
           # --jvm 是 server launch 的子命令参数（顶层 launch 才是 -j）
           headlessmc server launch "server-fabric-$MCVER" \
-            --jvm "-Dmcreexport.out=$OUT -Dmcreexport.outdir=$TABLES" \
+            --jvm "-Dmcreexport.out=$OUT -Dmcreexport.outdir=$TABLES -Dmcreexport.jars=$GAMEDIR/client.jar:$GAMEDIR/mods" \
             || echo "[warn] server launch 返回非 0，看下面有没有产物"
 
           # 服务端跑完会把文件写到那个绝对路径；若没写出来，去服务端目录翻一下

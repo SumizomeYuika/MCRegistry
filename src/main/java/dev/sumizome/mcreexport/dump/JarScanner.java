@@ -107,6 +107,12 @@ public final class JarScanner implements Closeable {
 
 	private static void addPath(JarScanner scanner, Set<Path> seen, Path path) {
 		try {
+			// 允许直接给一个目录：CI 里没法用通配符传 --jvm 参数，
+			// 写成 ".../client.jar:.../mods" 比让调用方自己拼一长串 jar 更省事。
+			if (Files.isDirectory(path)) {
+				addGlob(scanner, seen, path, "*.jar");
+				return;
+			}
 			if (!Files.isRegularFile(path) || !path.toString().toLowerCase(Locale.ROOT).endsWith(".jar")) {
 				return;
 			}

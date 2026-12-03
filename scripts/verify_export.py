@@ -167,6 +167,12 @@ def verify_tables(outdir):
             continue
         if not check_meta(name, d):
             continue
+        # 导出器声明"这张表在当前模式下拿不到"（服务端 jar 没有 assets/ 之类），
+        # 这不是失败，但必须让人看见——静默跳过就会变成"以为导了其实没有"。
+        if d.get('unavailable'):
+            warn('%s: 不可用 -> %s' % (name, d['unavailable']))
+            continue
+
         n = count_table(name, d)
         size_kb = os.path.getsize(path) // 1024
         if n < minimum:

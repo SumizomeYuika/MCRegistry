@@ -189,6 +189,11 @@ public final class GuiDump implements Dumper {
 			}
 		}
 
+		if (out.isEmpty()) {
+			root.addProperty("unavailable",
+					"扫到的 jar 里没有 assets/<ns>/textures/gui/：专用服务端 jar 不含客户端资源。"
+					+ "GUI 贴图与槽位请用 mode=client 导出。");
+		}
 		root.add("textures", out);
 		root.addProperty("texture_count", out.size());
 
