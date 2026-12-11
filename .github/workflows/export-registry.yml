@@ -59,6 +59,16 @@ jobs:
         with:
           gradle-version: '9.8.2'
 
+      - name: Test downloader
+        run: python3 -m unittest discover -s tests -v
+
+      # 390 MB 的 mod 下载很看运气；按 index 的 sha 缓存，重跑不用重下。
+      - name: Cache pack mods
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mcregistry/mods
+          key: mcregistry-mods-${{ hashFiles(format('{0}/modrinth.index.json', github.event.inputs.pack_path)) }}
+
       - name: Build exporter mod
         run: |
           gradle build --no-daemon --stacktrace
@@ -68,6 +78,7 @@ jobs:
       # 会按 sha512 下载 index 里列的所有 mod，并复制 overrides 里的内嵌 jar。
       - name: Prepare game dir
         run: |
+          export MCREGISTRY_MOD_CACHE="$HOME/.cache/mcregistry/mods"
           python3 scripts/prepare_pack.py \
             --pack "${{ github.event.inputs.pack_path }}" \
             --out "$GAMEDIR" \

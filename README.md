@@ -59,7 +59,10 @@ packs/我的整合包/
 ```
 
 `scripts/prepare_pack.py` 两种都认：`.mrpack` 文件、或者上面这种目录。
-参考 `packs/DeepNeek11123/`（190 个 mod，原包 231 MB，只提交 82 MB 内嵌 part）。
+参考 `packs/DeepNeek1212/`（186 个 mod，原包 170 MB，只提交 21 MB 内嵌 part）。
+
+下载单独用 `scripts/download_mods.py`，它按 sha512 校验，优先 Modrinth CDN，
+地址全挂时按 hash 反查 Modrinth API，并支持 `--cache` 按内容复用。
 
 ## 用 API 触发
 
@@ -68,7 +71,7 @@ curl -X POST \
   -H "Authorization: token $GITHUB_TOKEN" \
   -H "Accept: application/vnd.github+json" \
   https://api.github.com/repos/SumizomeYuika/MCRegistry/actions/workflows/export-registry.yml/dispatches \
-  -d '{"ref":"main","inputs":{"pack_path":"packs/DeepNeek11123","mc_version":"26.1.2","mode":"server","out_name":"DeepNeek11123","min_mod_blocks":"50"}}'
+  -d '{"ref":"main","inputs":{"pack_path":"packs/DeepNeek1212","mc_version":"26.1.2","mode":"server","out_name":"DeepNeek1212","min_mod_blocks":"100"}}'
 ```
 
 ## 导出格式

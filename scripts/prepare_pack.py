@@ -32,6 +32,10 @@ import sys
 import urllib.request
 import zipfile
 
+# 同目录的下载器：优先 Modrinth CDN，失败按 sha512 反查 Modrinth API。
+# 直接跑 `python3 scripts/prepare_pack.py` 时脚本目录在 sys.path 里。
+from download_mods import fetch_entry
+
 
 def copy_tree(src, dst):
     if not os.path.isdir(src):
@@ -53,27 +57,6 @@ def sha512_of(path):
         for chunk in iter(lambda: f.read(1 << 20), b''):
             h.update(chunk)
     return h.hexdigest()
-
-
-def download_one(url, dest, want_sha512, retries=3):
-    """下载单个文件到 dest，返回 (ok, msg)。sha512 不匹配视为失败。"""
-    last = ''
-    for _attempt in range(retries):
-        try:
-            tmp = dest + '.part'
-            req = urllib.request.Request(url, headers={'User-Agent': 'MCRegistry/1.0'})
-            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, 'wb') as f:
-                shutil.copyfileobj(r, f)
-            got = sha512_of(tmp)
-            if want_sha512 and got.lower() != want_sha512.lower():
-                os.remove(tmp)
-                last = 'sha512 不匹配: 期望 %s 实际 %s' % (want_sha512[:16], got[:16])
-                continue
-            os.replace(tmp, dest)
-            return True, 'ok'
-        except Exception as e:
-            last = '%s: %s' % (type(e).__name__, e)
-    return False, last
 
 
 def from_pack_root(root, out, mode):
@@ -107,29 +90,26 @@ def from_pack_root(root, out, mode):
     already = 0
     ok = 0
     failed = []
+    cache_dir = os.environ.get('MCREGISTRY_MOD_CACHE') or None
 
-    for x in files:
+    for i, x in enumerate(files, 1):
         rel = x.get('path') or ''
         dest = os.path.join(out, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
 
-        if os.path.isfile(dest):
+        # 已存在也要校验：上次中断留下的半截文件不能被当成「已有」。
+        status, msg = fetch_entry(x, dest, cache_dir=cache_dir)
+
+        if status == 'cached':
             already += 1
-            continue
-
-        urls = x.get('downloads') or []
-        if not urls:
-            failed.append((rel, '没有 downloads，overrides 里也没有'))
-            continue
-
-        want = (x.get('hashes') or {}).get('sha512')
-        good, msg = download_one(urls[0], dest, want)
-        if good:
+        elif status == 'downloaded':
             ok += 1
-            if (ok % 20) == 0:
-                print('[info] 已下载 %d 个...' % ok)
         else:
             failed.append((rel, msg))
+
+        if i % 20 == 0:
+            print('[info] 已处理 %d/%d（下载 %d，已有 %d，失败 %d）'
+                  % (i, len(files), ok, already, len(failed)))
 
     print('[info] index 条目 %d：下载 %d，overrides 已含 %d，失败 %d'
           % (len(files), ok, already, len(failed)))
