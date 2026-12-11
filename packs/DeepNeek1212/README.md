@@ -1,6 +1,6 @@
 # DeepNeek1212 整合包
 
-MC 26.1.2 / fabric-loader 0.19.5，186 个 mod（index 186 + 内嵌 7，已去重）。
+MC 26.1.2 / fabric-loader 0.19.5，193 个 mod（index 186 + 内嵌 7）。
 
 ## 为什么只存一部分
 
@@ -59,6 +59,6 @@ workflow_dispatch
 ## 和 11123 的差异
 
 - 11123：190 个 mod，原包 231 MB，16 个内嵌 jar（82 MB），TACZ 内嵌；
-- 1212：186 个 mod，原包 170 MB，7 个内嵌 jar（21 MB），TACZ 走 CurseForge；
+- 1212：193 个 mod，原包 170 MB，7 个内嵌 jar（21 MB），TACZ 走 CurseForge；
 - 导出的表预计更大（cp_lib 从 119 → 120 个 blockstate，JustARod 从 2 → 61）。
   `min_mod_blocks` 用 100 起步，具体以 CI 的 `verify_export` 结果为准。
