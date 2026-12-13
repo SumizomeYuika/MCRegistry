@@ -271,7 +271,9 @@ key 是组件注册 id。某个组件编码失败时该物品仍会导出，另�
 - `protocol_detail` 用 `kind: channel|packet` 区分「真正的自定义通道」和「承载它们的包类型」，
   别把 `custom_payload` 当成要去 register 的通道
 - `fabric`：反射探测 fabric-api 的 payload 注册表，能枚举就给四张表
-  （`play_c2s`/`play_s2c`/`config_c2s`/`config_s2c`），否则 `available: false` + 原因
+  （`play_c2s`/`play_s2c`/`config_c2s`/`config_s2c`），否则 `available: false` + 原因。
+  6.x 用静态方法暴露注册表，旧版用公开字段；两种都读。此表只在服务端启动后
+  导出（`SERVER_STARTED`），静态导出时字段为空是正常的。
 - `mods`：扫所有 jar 顶层的 `fabric.mod.json`。原版游戏 jar 里没有这个文件，
   所以 `minecraft` 那条是 fabric-loader 运行时会合成的内置模组，带 `"builtin": true`
 - **服务端实际声明了哪些通道只能在真正的登录握手时观测**，静态导出给不出来

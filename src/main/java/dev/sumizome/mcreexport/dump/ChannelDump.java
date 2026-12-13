@@ -177,8 +177,9 @@ public final class ChannelDump implements Dumper {
 	 *
 	 * 为什么不去读 fabric-loader 的 ModContainer：那需要初始化 loader，
 	 * 在导出这种「裸 JVM + Bootstrap」环境里会炸；而 PayloadTypeRegistry 的
-	 * 四个静态字段本身就是 fabric-api 声明的通道注册表，能读就读，读不到
-	 * 说明这个环境里没有 fabric-api（或版本差异太大），如实写原因。
+	 * six.x 用静态方法（serverboundPlay/clientboundPlay 等）暴露注册表，
+	 * 旧版是公开静态字段；两种都试。读不到说明这个环境里没有 fabric-api
+	 * （或版本差异太大），如实写原因。
 	 */
 	private static JsonObject fabric(JsonArray notes) {
 		JsonObject fabric = new JsonObject();
@@ -199,10 +200,13 @@ public final class ChannelDump implements Dumper {
 		}
 
 		try {
-			collect(registryClass, "PLAY_C2S", playC2S, notes);
-			collect(registryClass, "PLAY_S2C", playS2C, notes);
-			collect(registryClass, "CONFIGURATION_C2S", configC2S, notes);
-			collect(registryClass, "CONFIGURATION_S2C", configS2C, notes);
+			// fabric-api 6.x（26.1.2）把四个注册表改成了静态方法，旧的公开
+			// 字段 PLAY_C2S / PLAY_S2C / CONFIGURATION_* 已经不存在。两个都试，
+			// 这样同一份导出器也能读旧版本。
+			collectRegistry(registryClass, "PLAY_C2S", "serverboundPlay", playC2S, notes);
+			collectRegistry(registryClass, "PLAY_S2C", "clientboundPlay", playS2C, notes);
+			collectRegistry(registryClass, "CONFIGURATION_C2S", "serverboundConfiguration", configC2S, notes);
+			collectRegistry(registryClass, "CONFIGURATION_S2C", "clientboundConfiguration", configS2C, notes);
 			fabric.addProperty("available", true);
 			fabric.add("play_c2s", toArray(playC2S));
 			fabric.add("play_s2c", toArray(playS2C));
@@ -220,21 +224,43 @@ public final class ChannelDump implements Dumper {
 	}
 
 	/**
-	 * 从一个注册表里捞出已注册的通道 id。
+	 * 从公开字段或静态方法取一个注册表，再捞出已注册的通道 id。
 	 *
-	 * fabric-api 不同版本的内部结构不一样，所以按两条路试：
-	 * 注册表自己实现 Iterable 就直接遍历；否则反射找它内部的
-	 * {@code Map<Identifier, ...>} 字段，拿 key。
+	 * 26.1.2 的 fabric-api 使用静态方法（serverboundPlay 等），而字段只在
+	 * 旧版本存在；这里先字段后方法，兼容两套 API。注册表实例本身实现了
+	 * {@code Map} 语义（内部 packetTypes），所以不需要额外按版本判断。
 	 */
-	private static void collect(Class<?> registryClass, String fieldName, Set<String> out, JsonArray notes) {
-		Object registry;
+	private static void collectRegistry(Class<?> registryClass, String fieldName, String methodName,
+			Set<String> out, JsonArray notes) {
+		Object registry = null;
+		Throwable fieldError = null;
 		try {
 			registry = registryClass.getField(fieldName).get(null);
 		} catch (Throwable t) {
-			notes.add(PAYLOAD_REGISTRY + "." + fieldName + " 读不到（"
-					+ t.getClass().getSimpleName() + "），这个版本的 fabric-api 字段名可能不同。");
-			return;
+			fieldError = t;
 		}
+		if (registry == null) {
+			try {
+				Method method = registryClass.getMethod(methodName);
+				registry = method.invoke(null);
+			} catch (Throwable t) {
+				String detail = fieldError == null ? t.toString()
+						: fieldError.getClass().getSimpleName() + " / " + t;
+				notes.add(PAYLOAD_REGISTRY + "." + fieldName + " 与 " + methodName
+						+ "() 都读不到（" + detail + "），这个版本的 fabric-api 结构可能又变了。");
+				return;
+			}
+		}
+		collect(registry, fieldName + " / " + methodName, out, notes);
+	}
+
+	/**
+	 * 从一个注册表实例里捞出已注册的通道 id。
+	 *
+	 * 先试 Iterable，再反射找内部 {@code Map<Identifier, ...>} 字段；
+	 * fabric-api 的 PayloadTypeRegistryImpl 把 id 存在 packetTypes 里。
+	 */
+	private static void collect(Object registry, String label, Set<String> out, JsonArray notes) {
 		if (registry == null) {
 			return;
 		}
@@ -260,7 +286,7 @@ public final class ChannelDump implements Dumper {
 			}
 		}
 		if (out.size() == before) {
-			notes.add(PAYLOAD_REGISTRY + "." + fieldName + " 存在但枚举不出条目："
+			notes.add(PAYLOAD_REGISTRY + " [" + label + "] 存在但枚举不出条目："
 					+ "fabric-api 内部结构可能变了，或该注册表还没被任何模组注册过。");
 		}
 	}

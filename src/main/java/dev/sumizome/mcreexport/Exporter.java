@@ -8,6 +8,7 @@ import dev.sumizome.mcreexport.dump.AssetDump;
 import dev.sumizome.mcreexport.dump.BlockDump;
 import dev.sumizome.mcreexport.dump.BuildContext;
 import dev.sumizome.mcreexport.dump.ChannelDump;
+import dev.sumizome.mcreexport.dump.DimensionDump;
 import dev.sumizome.mcreexport.dump.Dumper;
 import dev.sumizome.mcreexport.dump.GuiDump;
 import dev.sumizome.mcreexport.dump.ItemDump;
@@ -53,6 +54,8 @@ public final class Exporter {
 
 	/** 是否已经导出过，防止 main + client 两条入口重复写。 */
 	private static volatile boolean done = false;
+	/** 运行中的服务端；只有收到 SERVER_STARTED 后才非空。 */
+	private static volatile Object server;
 
 	/**
 	 * 兜底导出：如果迟到的入口点没被触发（比如别的模组把 server/client
@@ -87,6 +90,15 @@ public final class Exporter {
 	 * 都跑完之后才调用，此时方块注册早已全部完成（注册表也已冻结，再注册
 	 * 会直接抛异常）。比起轮询猜稳定，这个时刻判定是确定性的。
 	 */
+	public static void attachServer(Object s) {
+		server = s;
+	}
+
+	/** 给 DimensionDump 用；没挂上服务端时返回 null。 */
+	public static Object currentServer() {
+		return server;
+	}
+
 	public static void exportAndHalt(String tag) {
 		try {
 			System.out.println("[mcreexport] " + tag + " 入口点触发，开始导出");
@@ -110,6 +122,7 @@ public final class Exporter {
 		list.add(new AssetDump());
 		list.add(new ChannelDump());
 		list.add(new GuiDump());
+		list.add(new DimensionDump());
 		return list;
 	}
 

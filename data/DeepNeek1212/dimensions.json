@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "id": "26.1.2",
+    "name": "26.1.2",
+    "protocol": 775,
+    "dataVersion": 4790,
+    "dataSeries": "main"
+  },
+  "schema": 1,
+  "generated_by": "MCRegistry",
+  "dimension_types": {
+    "better-multidimensional-trip:travel": {
+      "min_y": 0,
+      "height": 16,
+      "logical_height": 16,
+      "section_count": 1,
+      "coordinate_scale": 1.0,
+      "ambient_light": 0.0,
+      "has_ceiling": false,
+      "has_skylight": true,
+      "has_fixed_time": true,
+      "has_ender_dragon_fight": false,
+      "source": "runtime"
+    },
+    "minecraft:overworld": {
+      "min_y": -128,
+      "height": 448,
+      "logical_height": 384,
+      "section_count": 28,
+      "coordinate_scale": 1.0,
+      "ambient_light": 0.0,
+      "has_ceiling": false,
+      "has_skylight": true,
+      "has_fixed_time": false,
+      "has_ender_dragon_fight": false,
+      "source": "runtime"
+    },
+    "terralith:amplified_large_biomes": {
+      "min_y": -64,
+      "height": 448,
+      "logical_height": 448,
+      "section_count": 28,
+      "coordinate_scale": 1.0,
+      "ambient_light": 0.0,
+      "has_ceiling": false,
+      "has_skylight": true,
+      "has_fixed_time": false,
+      "has_ender_dragon_fight": false,
+      "source": "runtime"
+    },
+    "minecraft:the_end": {
+      "min_y": 0,
+      "height": 256,
+      "logical_height": 256,
+      "section_count": 16,
+      "coordinate_scale": 1.0,
+      "ambient_light": 0.25,
+      "has_ceiling": false,
+      "has_skylight": true,
+      "has_fixed_time": true,
+      "has_ender_dragon_fight": true,
+      "source": "runtime"
+    },
+    "justarod:inside_body": {
+      "min_y": 0,
+      "height": 256,
+      "logical_height": 256,
+      "section_count": 16,
+      "coordinate_scale": 1.0,
+      "ambient_light": 0.35,
+      "has_ceiling": true,
+      "has_skylight": false,
+      "has_fixed_time": true,
+      "has_ender_dragon_fight": false,
+      "source": "runtime"
+    },
+    "minecraft:overworld_caves": {
+      "min_y": -64,
+      "height": 384,
+      "logical_height": 384,
+      "section_count": 24,
+      "coordinate_scale": 1.0,
+      "ambient_light": 0.0,
+      "has_ceiling": true,
+      "has_skylight": true,
+      "has_fixed_time": false,
+      "has_ender_dragon_fight": false,
+      "source": "runtime"
+    },
+    "minecraft:the_nether": {
+      "min_y": 0,
+      "height": 1024,
+      "logical_height": 192,
+      "section_count": 64,
+      "coordinate_scale": 8.0,
+      "ambient_light": 0.1,
+      "has_ceiling": true,
+      "has_skylight": false,
+      "has_fixed_time": true,
+      "has_ender_dragon_fight": false,
+      "source": "runtime"
+    }
+  },
+  "dimension_type_count": 7,
+  "source": "runtime",
+  "warning": "运行时注册表；这是服务端实际使用的维度类型。"
+}
